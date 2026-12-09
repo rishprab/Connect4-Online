@@ -110,13 +110,85 @@
     text-decoration: none; font-size: 1.1rem; font-weight: 800;
     box-shadow: 0 4px 0 rgba(0,0,0,0.1), 0 6px 14px rgba(0,0,0,0.12);
   }
+
+  /* ---------- board looks: the page follows the chosen look ---------- */
+  html[data-look="reef"] { --board-blue: #f2c14e; --board-dark: #9c7415; --text: #eaf8fb; --muted: #9fcfd9; --card: #0b3a55; --field: #08304a; --field-line: #1d5a78; --ghost: #0b3a55; --ghost-line: #2a6a88; color-scheme: dark; }
+  html[data-look="cosmos"] { --board-blue: #5ef1ff; --board-dark: #1b8ea0; --text: #e6ecff; --muted: #8c96bd; --card: #151a36; --field: #0f1330; --field-line: #2c3566; --ghost: #151a36; --ghost-line: #33407a; color-scheme: dark; }
+  html[data-look="neon"] { --board-blue: #ff3fa4; --board-dark: #9a1c63; --text: #f5e9ff; --muted: #b59ad6; --card: #170b2e; --field: #120824; --field-line: #4a2a7a; --ghost: #170b2e; --ghost-line: #5a3590; color-scheme: dark; }
+  html[data-look="reef"] body { background: radial-gradient(ellipse at 50% -10%, #3ec5d8 0%, #127a93 35%, #0a3d5c 75%, #062742 100%) fixed; }
+  html[data-look="cosmos"] body { background: radial-gradient(ellipse at 30% 20%, #1f2450 0%, #0b0d22 55%, #04050f 100%) fixed; }
+  html[data-look="neon"] body { background: linear-gradient(180deg, #120724 0%, #1d0b3a 55%, #2a0d4a 100%) fixed; }
+  html[data-look="cosmos"] body::before, html[data-look="neon"] body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+  html[data-look="cosmos"] body::before { background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #cde, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent), radial-gradient(1px 1px at 10% 85%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 45%, #fff, transparent); background-size: 300px 300px; opacity: .8; }
+  html[data-look="neon"] body::before { background: repeating-linear-gradient(90deg, rgba(199,125,255,.18) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, rgba(199,125,255,.18) 0 1px, transparent 1px 60px); -webkit-mask-image: linear-gradient(transparent 55%, #000); mask-image: linear-gradient(transparent 55%, #000); }
+  html[data-look] h1 { color: var(--board-blue); text-shadow: none; }
+  html[data-look="classic"] h1 { color: var(--board-dark); text-shadow: 2px 2px 0 rgba(255,255,255,0.6); }
+  html[data-look="neon"] h1 { text-shadow: 0 0 14px rgba(255,63,164,.6); }
+  html[data-look="cosmos"] h1 { text-shadow: 0 0 14px rgba(94,241,255,.45); }
+  html[data-look="reef"] button:not(.secondary):not(.look-chip):not(.pw):not(.st), html[data-look="cosmos"] button:not(.secondary):not(.look-chip):not(.pw):not(.st) { color: #062742; }
+  html:not([data-look="classic"]) input[type=text] { background: var(--field); border-color: var(--field-line); color: var(--text); }
+  html:not([data-look="classic"]) button.secondary { background: var(--ghost); color: var(--text); border-color: var(--ghost-line); box-shadow: 0 6px 0 var(--ghost-line); }
+  html:not([data-look="classic"]) a.help-fab, html:not([data-look="classic"]) .look-fab { background: var(--card); color: var(--board-blue); }
+  html:not([data-look="classic"]) .divider::before, html:not([data-look="classic"]) .divider::after { background: var(--field-line); }
+  html:not([data-look="classic"]) .card, html:not([data-look="classic"]) .turn-banner, html:not([data-look="classic"]) .win-card { border: 1px solid var(--field-line); }
+
+  /* the look picker: chips on the setup screen and in the in-game sheet */
+  .look-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.look-chip { width: auto; margin: 0; padding: 8px 12px 8px 8px; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; border-radius: 99px; background: var(--card); color: var(--text); border: 2px solid var(--field-line, #e3dccb); box-shadow: none; min-height: 44px; }
+  button.look-chip:active { transform: none; box-shadow: none; }
+  button.look-chip.on { border-color: var(--board-blue); box-shadow: 0 0 0 2px var(--board-blue); }
+  button.look-chip i { display: inline-flex; }
+  button.look-chip i b { width: 16px; height: 16px; border-radius: 50%; display: block; margin-right: -4px; border: 2px solid rgba(0,0,0,.25); }
+  .look-fab { position: fixed; top: 14px; left: 14px; z-index: 30; width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 0 rgba(0,0,0,0.1), 0 6px 14px rgba(0,0,0,0.12); padding: 0; margin: 0; border: 0; cursor: pointer; }
+  button.look-fab:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.1); }
+  .look-sheet { position: fixed; top: 62px; left: 14px; z-index: 40; width: min(330px, calc(100vw - 28px)); background: var(--card); color: var(--text); border-radius: 18px; padding: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.28); border: 1px solid var(--field-line, #e3dccb); display: none; }
+  .look-sheet.open { display: block; animation: pop-in .25s cubic-bezier(.34,1.56,.64,1); }
+  .look-sheet b { display: block; margin-bottom: 8px; font-size: .9rem; color: var(--muted); }
+  /* the two title dots take the current look's disc colours */
+  .tdots { display: inline-flex; gap: .12em; vertical-align: -.06em; margin-right: .1em; }
+  .tdots i { width: .82em; height: .82em; border-radius: 50%; background: var(--p1); box-shadow: inset 0 -.09em 0 var(--p1-dark); }
+  .tdots i + i { background: var(--p2); box-shadow: inset 0 -.09em 0 var(--p2-dark); }
+
+  /* ---------- power moves: the house rules editor ---------- */
+  .rules { margin-top: 16px; border: 2px solid var(--field-line, #eee1c9); border-radius: 14px; padding: 0 12px; }
+  .rules summary { cursor: pointer; font-weight: 800; font-size: .9rem; padding: 12px 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .rules summary::-webkit-details-marker { display: none; }
+  .rules summary span { margin-left: auto; color: var(--muted); font-weight: 700; }
+  .rules summary::after { content: "▾"; color: var(--muted); }
+  .rules[open] summary::after { content: "▴"; }
+  .rule-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; font-weight: 800; font-size: .9rem; }
+  .stepper { display: inline-flex; align-items: center; gap: 6px; }
+  .stepper button.st { width: 36px; height: 36px; margin: 0; padding: 0; border-radius: 10px; font-size: 1.15rem; line-height: 1; box-shadow: none; background: var(--card); color: var(--text); border: 2px solid var(--field-line, #e3dccb); }
+  .stepper button.st:active { transform: none; box-shadow: none; }
+  .stepper output { min-width: 98px; text-align: center; font-weight: 800; font-size: .88rem; }
+  .rules .tie-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .rules .note { font-size: .78rem; color: var(--muted); margin: 8px 0 12px; font-weight: 600; line-height: 1.4; }
+
+  /* ---------- power moves: the bar under the board ---------- */
+  .power-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 500px; margin-top: 12px; }
+  .power-bar[hidden] { display: none; }
+  button.pw { width: auto; margin: 0; padding: 9px 12px; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; min-height: 46px; background: var(--card); color: var(--text); border: 2px solid var(--field-line, #e3dccb); box-shadow: 0 4px 0 var(--field-line, #e3dccb); border-radius: 12px; }
+  button.pw:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--field-line, #e3dccb); }
+  button.pw .ic { font-size: 1.15rem; line-height: 1; }
+  button.pw b { background: var(--board-blue); color: #fff; border-radius: 99px; padding: 0 8px; font-size: .78rem; }
+  html[data-look="reef"] button.pw b, html[data-look="cosmos"] button.pw b { color: #062742; }
+  button.pw.on { border-color: var(--board-blue); box-shadow: 0 0 0 2px var(--board-blue); }
+  button.pw:disabled { opacity: .4; cursor: default; transform: none; box-shadow: none; }
+  .power-pick { align-self: center; font-weight: 800; color: var(--board-blue); }
+  html[data-look="classic"] .power-pick { color: var(--board-dark); }
+  .power-hint { color: var(--muted); font-size: .85rem; font-weight: 700; text-align: center; min-height: 1.2em; margin: 8px 0 0; }
+  .power-uses { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; width: 100%; max-width: 500px; font-size: .8rem; font-weight: 800; color: var(--muted); margin-top: 6px; }
+  .power-uses:empty { display: none; }
+  .lobby-rules { text-align: center; color: var(--muted); font-size: .85rem; font-weight: 700; margin-top: 10px; }
 </style>
 </head>
 <body>
 
 <a class="help-fab" href="connect4-help.html" target="_blank" rel="noopener" aria-label="How to play">?</a>
+<button class="look-fab" id="lookFab" type="button" aria-label="Change the board's look">🎨</button>
+<div class="look-sheet" id="lookSheet"><b>Board look</b><div class="look-chips"></div></div>
 
-<h1>🔴🟡 Connect 4 Online</h1>
+<h1><span class="tdots" aria-hidden="true"><i></i><i></i></span> Connect 4 Online</h1>
 <p class="tagline">Two players, two devices, one board.</p>
 
 <!-- LANDING -->
@@ -124,11 +196,23 @@
   <div class="card">
     <label>Your Name</label>
     <input type="text" id="nameInput" placeholder="Enter your name" maxlength="16">
+    <details class="rules" style="margin-top:12px">
+      <summary>⚡ Power moves<span id="rulesSummary"></span></summary>
+    <div class="rule-row">↻ Rotations<span class="stepper" data-step="rot"><button type="button" class="st" data-d="-1" aria-label="Fewer rotations">−</button><output></output><button type="button" class="st" data-d="1" aria-label="More rotations">+</button></span></div>
+    <div class="rule-row">⇅ Column swaps<span class="stepper" data-step="swap"><button type="button" class="st" data-d="-1" aria-label="Fewer swaps">−</button><output></output><button type="button" class="st" data-d="1" aria-label="More swaps">+</button></span></div>
+    <div class="rule-row">⏏ Pop outs<span class="stepper" data-step="pop"><button type="button" class="st" data-d="-1" aria-label="Fewer pop outs">−</button><output></output><button type="button" class="st" data-d="1" aria-label="More pop outs">+</button></span></div>
+    <div class="rule-row">Powers unlock<span class="stepper" data-step="unlock"><button type="button" class="st" data-d="-1" aria-label="Unlock sooner">−</button><output></output><button type="button" class="st" data-d="1" aria-label="Unlock later">+</button></span></div>
+      <div style="font-weight:800;font-size:.9rem;margin-top:8px">If a power makes four for both players</div>
+      <div class="tie-row"><button type="button" class="look-chip" data-tie="other">The other player wins</button><button type="button" class="look-chip" data-tie="draw">It's a draw</button></div>
+      <p class="note">Only used if you create the game: you're the host, so these apply to both players. A power move uses your turn, and the turn after a power must be a normal drop.</p>
+    </details>
     <button onclick="createGame()">➕ Create Game</button>
     <div class="divider">OR</div>
     <label>Room Code</label>
     <input type="text" id="joinCodeInput" placeholder="ABCD" maxlength="4">
     <button class="secondary" onclick="joinGame()">🔑 Join Game</button>
+    <label style="margin-top:18px">Board look <span style="font-weight:700">(just for you)</span></label>
+    <div class="look-chips"></div>
     <p class="error-text" id="landingError"></p>
   </div>
 </div>
@@ -140,6 +224,7 @@
     <div class="room-code" id="lobbyCode">----</div>
     <div class="spinner"></div>
     <p class="lobby-status" id="lobbyStatusText">Waiting for opponent to join...</p>
+    <p class="lobby-rules" id="lobbyRules"></p>
   </div>
 </div>
 
@@ -154,6 +239,9 @@
   <div class="board-wrap">
     <canvas id="board" width="664" height="652"></canvas>
   </div>
+  <div class="power-bar" id="powers" hidden></div>
+  <p class="power-hint" id="powerHint"></p>
+  <div class="power-uses" id="powerUses"></div>
   <div class="btn-row">
     <button class="secondary" onclick="leaveGame()">🚪 Leave Game</button>
   </div>
@@ -208,7 +296,635 @@ try {
 }
 
 // ==================================================================
-// AUTH / ROOM
+// BOARD ENGINE — shared by the pass-and-play and online versions.
+// The board, the power moves (rotate, swap column, pop out), the rules
+// that decide a winner, and the drawing and animation for each look.
+// ==================================================================
+const CELL = 88, COIN_R = 38, HOLE_R = 40, CANVAS_W = 664, MIDX = 332;
+// the canvas is taller when rotations are on, so a 6 × 7 board also fits
+let CANVAS_H = 652, MIDY = 364;
+const canvas = document.getElementById("board"), ctx = canvas.getContext("2d");
+const frameCanvas = document.createElement("canvas"); frameCanvas.width = CANVAS_W; frameCanvas.height = CANVAS_H;
+const fctx = frameCanvas.getContext("2d");
+const COLORS = { 1: { fill: "#ff4d5e", dark: "#b2202f" }, 2: { fill: "#ffd23f", dark: "#cf9c0a" } };
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function easeOutBounce(t) {
+  const n1 = 7.5625, d1 = 2.75;
+  if (t < 1 / d1) return n1 * t * t;
+  if (t < 2 / d1) { t -= 1.5 / d1; return n1 * t * t + 0.75; }
+  if (t < 2.5 / d1) { t -= 2.25 / d1; return n1 * t * t + 0.9375; }
+  t -= 2.625 / d1; return n1 * t * t + 0.984375;
+}
+function escapeHtml(str) { const d = document.createElement("div"); d.textContent = str; return d.innerHTML; }
+
+function makeLook(COLS, ROWS, CELL, BOARD_LEFT, BOARD_TOP, CANVAS_W, CANVAS_H, COIN_R, HOLE_R, colCenterX, rowCenterY) {
+  return (() => {
+  const BL = BOARD_LEFT, BT = BOARD_TOP, BW = COLS * CELL, BH = ROWS * CELL, W = CANVAS_W, cx = colCenterX, cy = rowCenterY;
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const holes = (c, f) => { for (let col = 0; col < COLS; col++) for (let r = 0; r < ROWS; r++) f(cx(col), cy(r), col, r); };
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const line4 = cells => cells.slice(0, 4).map(([r, col]) => [cx(col), cy(r)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+
+  const THEMES = {
+    classic: {
+      name: "Classic", sw: "#2f6fd8",
+      p: [{ name: "Red", dot: "#ff4d5e", edge: "#b2202f" }, { name: "Yellow", dot: "#ffd23f", edge: "#cf9c0a" }],
+      frame(c) { c.fillStyle = "#2f6fd8"; rr(c, BL - 14, BT - 14, BW + 28, BH + 28, 22); c.fill(); c.lineWidth = 6; c.strokeStyle = "#1d4fa8"; c.stroke(); },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.beginPath(); c.ellipse(x + 2, y + 4, COIN_R * .95, COIN_R * .95, 0, 0, Math.PI * 2); c.fillStyle = "rgba(0,0,0,0.15)"; c.fill();
+        c.beginPath(); c.arc(x, y, COIN_R, 0, Math.PI * 2); c.fillStyle = k.dot; c.fill(); c.lineWidth = 4; c.strokeStyle = k.edge; c.stroke();
+        c.beginPath(); c.ellipse(x - COIN_R * .32, y - COIN_R * .35, COIN_R * .32, COIN_R * .18, -.5, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,0.45)"; c.fill();
+      },
+      pulse: true, confetti: true
+    },
+
+    // ---------------- Shipwreck reef: sunken planks, brass portholes, coral and doubloons ----------------
+    reef: {
+      name: "Shipwreck reef", sw: "#127a93", drag: 1.5,
+      p: [{ name: "Coral", dot: "#ff8a7a", edge: "#b8473b" }, { name: "Doubloon", dot: "#f2c14e", edge: "#9c7415" }],
+      frame(c) {
+        const R = rng(11), x0 = BL - 16, y0 = BT - 16, w = BW + 32, h = BH + 32;
+        c.save(); rr(c, x0, y0, w, h, 10); c.clip();
+        const pw = w / 9;
+        for (let i = 0; i < 9; i++) {
+          const g = c.createLinearGradient(x0 + i * pw, 0, x0 + (i + 1) * pw, 0), base = ["#4d6b5e", "#577566", "#45625a", "#5d7a69"][i % 4];
+          g.addColorStop(0, base); g.addColorStop(.5, "#6c8a76"); g.addColorStop(1, base); c.fillStyle = g; c.fillRect(x0 + i * pw, y0, pw, h);
+          for (let k = 0; k < 7; k++) { c.beginPath(); const gx = x0 + i * pw + 6 + R() * (pw - 12); c.moveTo(gx, y0); c.bezierCurveTo(gx + (R() - .5) * 10, y0 + h * .3, gx + (R() - .5) * 10, y0 + h * .7, gx + (R() - .5) * 6, y0 + h); c.strokeStyle = "rgba(20,40,32,.25)"; c.lineWidth = 1; c.stroke(); }
+          c.fillStyle = "rgba(10,25,20,.55)"; c.fillRect(x0 + i * pw, y0, 2, h);
+        }
+        // barnacles and sprigs of coral
+        for (let i = 0; i < 60; i++) { const px = x0 + R() * w, py = y0 + R() * h, s = 2 + R() * 5; c.beginPath(); c.arc(px, py, s, 0, 7); c.fillStyle = "#d9d2bf"; c.fill(); c.beginPath(); c.arc(px, py, s * .45, 0, 7); c.fillStyle = "#6f6a5c"; c.fill(); }
+        for (let i = 0; i < 14; i++) { const px = x0 + R() * w, py = y0 + h - R() * 40; for (let b = 0; b < 4; b++) { c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + (R() - .5) * 20, py - 10, px + (R() - .5) * 16, py - 14 - R() * 12); c.strokeStyle = ["#ff7e6b", "#ff9ec2", "#ffb36b"][i % 3]; c.lineWidth = 3; c.lineCap = "round"; c.stroke(); } }
+        // brass porthole round each hole
+        holes(c, (x, y) => {
+          c.beginPath(); c.arc(x, y, HOLE_R + 7, 0, 7); const g = c.createLinearGradient(x - 40, y - 40, x + 40, y + 40); g.addColorStop(0, "#f6d27a"); g.addColorStop(.5, "#b8862b"); g.addColorStop(1, "#7a561a"); c.fillStyle = g; c.fill();
+          for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; c.beginPath(); c.arc(x + Math.cos(a) * (HOLE_R + 3.5), y + Math.sin(a) * (HOLE_R + 3.5), 1.8, 0, 7); c.fillStyle = "#5c3f10"; c.fill(); }
+        });
+        c.restore();
+        // seaweed up the sides
+        [[x0 + 4, 1], [x0 + w - 4, -1]].forEach(([sx, d]) => { for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(sx + d * k * 5, y0 + h); for (let s = 1; s <= 10; s++) c.lineTo(sx + d * k * 5 + Math.sin(s * .9 + k) * 6, y0 + h - s * 16); c.strokeStyle = ["#3e8f4f", "#56a95e", "#2f7343"][k]; c.lineWidth = 4; c.lineCap = "round"; c.stroke(); } });
+      },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.beginPath(); c.arc(x + 2, y + 4, COIN_R * .95, 0, 7); c.fillStyle = "rgba(0,20,30,.3)"; c.fill();
+        const g = c.createRadialGradient(x - 10, y - 12, 4, x, y, COIN_R); g.addColorStop(0, p === 1 ? "#ffc4b8" : "#fff0b0"); g.addColorStop(.75, k.dot); g.addColorStop(1, k.edge);
+        c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = 3; c.strokeStyle = k.edge; c.stroke();
+        if (p === 1) { // a sand dollar's five-petal flower
+          for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 - Math.PI / 2; c.beginPath(); c.ellipse(x + Math.cos(a) * 14, y + Math.sin(a) * 14, 11, 4, a, 0, 7); c.strokeStyle = "rgba(140,50,40,.55)"; c.lineWidth = 2; c.stroke(); }
+          c.beginPath(); c.arc(x, y, 3, 0, 7); c.fillStyle = "rgba(140,50,40,.6)"; c.fill();
+        } else { // a doubloon's stamped cross and rim
+          c.beginPath(); c.arc(x, y, COIN_R - 6, 0, 7); c.strokeStyle = "rgba(120,80,10,.6)"; c.lineWidth = 2; c.setLineDash([3, 3]); c.stroke(); c.setLineDash([]);
+          c.fillStyle = "rgba(130,90,15,.55)"; c.fillRect(x - 3, y - 18, 6, 36); c.fillRect(x - 18, y - 3, 36, 6);
+          [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { c.beginPath(); c.arc(x + a * 11, y + b * 11, 3, 0, 7); c.fill(); });
+        }
+        c.beginPath(); c.ellipse(x - 12, y - 14, 10, 5, -.5, 0, 7); c.fillStyle = "rgba(255,255,255,.4)"; c.fill();
+      },
+      // bubbles trail a sinking disc and rise when it settles
+      trail(x, y) { return Math.random() < .5 ? [{ kind: "bubble", x: x + (Math.random() - .5) * 30, y: y - 20, vx: 0, vy: -.8, life: .7, size: 2 + Math.random() * 3 }] : []; },
+      land(x, y) { return Array.from({ length: 10 }, () => ({ kind: "bubble", x: x + (Math.random() - .5) * 40, y: y + Math.random() * 20, vx: (Math.random() - .5) * .4, vy: -1 - Math.random() * 1.5, life: 1, size: 2 + Math.random() * 5 })); },
+      // Sunbeams: shafts of sunlight break through the water onto the four, with bubbles streaming up
+      win(c, cells, t) {
+        const pts = line4(cells), fade = clamp01(t / 700);
+        c.save(); c.globalCompositeOperation = "lighter";
+        pts.forEach(([x, y], i) => { const sway = Math.sin(t / 900 + i) * 14, g = c.createLinearGradient(0, 0, 0, y + 40); g.addColorStop(0, `rgba(200,245,255,${.5 * fade})`); g.addColorStop(1, "rgba(200,245,255,0)"); c.beginPath(); c.moveTo(x - 16 + sway, 0); c.lineTo(x + 16 + sway, 0); c.lineTo(x + 46, y + 40); c.lineTo(x - 46, y + 40); c.closePath(); c.fillStyle = g; c.fill(); });
+        c.restore();
+        pts.forEach(([x, y], i) => { for (let k = 0; k < 7; k++) { const u = ((t / 1600) + k / 7 + i * .13) % 1, bx = x + Math.sin(u * 12 + k) * 10, by = y - 10 - u * (y - 10), s = 2 + (k % 3) * 2; c.beginPath(); c.arc(bx, by, s, 0, 7); c.strokeStyle = `rgba(230,252,255,${(1 - u) * fade})`; c.lineWidth = 1.3; c.stroke(); } });
+        pts.forEach(([x, y]) => { c.save(); c.shadowColor = "#d6fbff"; c.shadowBlur = 24; c.beginPath(); c.arc(x, y, COIN_R + 2, 0, 7); c.strokeStyle = `rgba(214,251,255,${.8 * fade})`; c.lineWidth = 2.5; c.stroke(); c.restore(); });
+      }
+    },
+
+    // ---------------- Cosmos: a space-station panel and two planets ----------------
+    cosmos: {
+      name: "Cosmos", sw: "#1f2450",
+      p: [{ name: "Mars", dot: "#e0573b", edge: "#7d2412" }, { name: "Jupiter", dot: "#e8c070", edge: "#8a6526" }],
+      frame(c) {
+        const x0 = BL - 16, y0 = BT - 16, w = BW + 32, h = BH + 32;
+        const g = c.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, "#3b4458"); g.addColorStop(1, "#232938");
+        rr(c, x0, y0, w, h, 14); c.fillStyle = g; c.fill(); c.lineWidth = 4; c.strokeStyle = "#11151f"; c.stroke();
+        c.save(); rr(c, x0, y0, w, h, 14); c.clip();
+        for (let i = 1; i < 4; i++) { c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(x0 + w * i / 4, y0, 2, h); c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(x0 + w * i / 4 + 2, y0, 1, h); }
+        for (let x = x0 + 8; x < x0 + w; x += 22) [y0 + 6, y0 + h - 6].forEach(yy => { c.beginPath(); c.arc(x, yy, 2.2, 0, 7); c.fillStyle = "#8994a8"; c.fill(); });
+        c.save(); c.beginPath(); c.rect(x0, y0 + h - 12, w, 12); c.clip(); for (let x = x0 - 20; x < x0 + w; x += 18) { c.beginPath(); c.moveTo(x, y0 + h); c.lineTo(x + 9, y0 + h - 12); c.lineTo(x + 18, y0 + h - 12); c.lineTo(x + 9, y0 + h); c.closePath(); c.fillStyle = "#f2c230"; c.fill(); } c.restore();
+        // a glowing airlock ring round each hole
+        holes(c, (x, y) => {
+          c.beginPath(); c.arc(x, y, HOLE_R + 6, 0, 7); c.fillStyle = "#1a1f2b"; c.fill();
+          c.beginPath(); c.arc(x, y, HOLE_R + 3, 0, 7); c.strokeStyle = "#5ef1ff"; c.lineWidth = 2.5; c.shadowColor = "#5ef1ff"; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
+          for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; c.fillStyle = "#59647a"; c.fillRect(x + Math.cos(a) * (HOLE_R + 5) - 2, y + Math.sin(a) * (HOLE_R + 5) - 2, 4, 4); }
+        });
+        c.restore();
+      },
+      // three little lights blink along the top of the panel
+      over(c, t) { [[BL - 6, BT - 8], [BL + BW + 6, BT - 8], [BL + BW / 2, BT - 8]].forEach(([x, y], i) => { const on = Math.floor(t / 600 + i) % 3 === 0; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = on ? ["#ff5e7a", "#4ade80", "#5ef1ff"][i] : "#3a4256"; c.shadowColor = c.fillStyle; c.shadowBlur = on ? 10 : 0; c.fill(); c.shadowBlur = 0; }); },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1], R = rng(p * 17);
+        c.save(); c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.clip();
+        const g = c.createRadialGradient(x - 12, y - 14, 3, x, y, COIN_R * 1.1); g.addColorStop(0, p === 1 ? "#ff9b7a" : "#fff1c8"); g.addColorStop(.6, k.dot); g.addColorStop(1, k.edge); c.fillStyle = g; c.fillRect(x - COIN_R, y - COIN_R, COIN_R * 2, COIN_R * 2);
+        if (p === 1) { for (let i = 0; i < 6; i++) { const px = x + (R() - .5) * 50, py = y + (R() - .5) * 50, s = 3 + R() * 6; c.beginPath(); c.arc(px, py, s, 0, 7); c.fillStyle = "rgba(110,30,15,.45)"; c.fill(); c.beginPath(); c.arc(px - 1, py - 1, s * .7, 0, 7); c.fillStyle = "rgba(255,170,140,.25)"; c.fill(); } }
+        else { [[-22, 6, "#b9864a"], [-8, 5, "#d9a964"], [6, 7, "#a86f3a"], [20, 4, "#c89452"]].forEach(([dy, hh, col]) => { c.beginPath(); c.moveTo(x - COIN_R, y + dy); c.bezierCurveTo(x - 10, y + dy + 4, x + 10, y + dy - 4, x + COIN_R, y + dy); c.lineWidth = hh; c.strokeStyle = col; c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1; }); c.beginPath(); c.ellipse(x + 10, y + 10, 7, 4.5, 0, 0, 7); c.fillStyle = "#b5532e"; c.fill(); }
+        const sh = c.createLinearGradient(x - COIN_R, y - COIN_R, x + COIN_R, y + COIN_R); sh.addColorStop(.5, "rgba(0,0,20,0)"); sh.addColorStop(1, "rgba(0,0,20,.55)"); c.fillStyle = sh; c.fillRect(x - COIN_R, y - COIN_R, COIN_R * 2, COIN_R * 2);
+        c.restore();
+        c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.strokeStyle = "rgba(160,220,255,.5)"; c.lineWidth = 1.5; c.stroke();
+      },
+      // a comet trail on the way down, a spark on landing
+      trail(x, y, p) { return [{ kind: "spark", x: x + (Math.random() - .5) * 16, y: y - COIN_R * .6, vx: (Math.random() - .5) * .6, vy: -.5 - Math.random(), life: .8, size: 3 + Math.random() * 3, col: p === 1 ? "255,140,100" : "255,220,140" }]; },
+      land(x, y) { return Array.from({ length: 12 }, () => { const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 2; return { kind: "spark", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .8, size: 2 + Math.random() * 2, col: "160,230,255" }; }); },
+      // Constellation: the board dims to deep space and the four join in a zig-zagging star pattern
+      win(c, cells, t, p) {
+        const pts = line4(cells), d = clamp01(t / 600);
+        c.save(); c.fillStyle = `rgba(4,6,20,${.55 * d})`; c.fillRect(BL - 16, BT - 16, BW + 32, BH + 32);
+        const R = rng(12); for (let i = 0; i < 60; i++) { const x = BL - 10 + R() * (BW + 20), y = BT - 10 + R() * (BH + 20), tw = (Math.sin(t / 300 + i * 2.1) + 1) / 2; c.beginPath(); c.arc(x, y, .8 + tw * 1.4, 0, 7); c.fillStyle = `rgba(255,255,255,${d * (.3 + tw * .7)})`; c.fill(); }
+        pts.forEach(([x, y]) => { this.disc(c, x, y, p); c.beginPath(); c.arc(x, y, COIN_R + 6, 0, 7); c.strokeStyle = `rgba(255,255,255,${.6 * d})`; c.lineWidth = 1.5; c.stroke(); });
+        // extra stars between the planets, nudged to either side of the line (always inside the board)
+        const Rz = rng(cells.slice(0, 4).map(([r, c2]) => r * 7 + c2).reduce((m, v) => m + v, 0) + 3), route = [pts[0]];
+        for (let i = 0; i < 3; i++) {
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, n = 1 + (Rz() < .55 ? 1 : 0);
+          for (let k = 1; k <= n; k++) { const f = k / (n + 1) + (Rz() - .5) * .12; let off = (Rz() < .5 ? -1 : 1) * (24 + Rz() * 26); const inside = o => { const x = ax + dx * f + nx * o, y = ay + dy * f + ny * o; return x > BL + 12 && x < BL + BW - 12 && y > BT + 12 && y < BT + BH - 12; }; if (!inside(off)) off = -off; route.push([ax + dx * f + nx * off, ay + dy * f + ny * off, true]); }
+          route.push(pts[i + 1]);
+        }
+        const u = clamp01((t - 500) / 1600), segs = route.length - 1;
+        c.setLineDash([3, 7]); c.lineCap = "round"; c.strokeStyle = "rgba(220,235,255,.95)"; c.lineWidth = 2.5;
+        for (let i = 0; i < segs; i++) { const f = clamp01(u * segs - i); if (!f) continue; const [ax, ay] = route[i], [bx, by] = route[i + 1]; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); c.stroke(); }
+        c.setLineDash([]);
+        route.forEach(([x, y, star], i) => { if (!star || u * segs < i - .2) return; const tw = .75 + Math.sin(t / 180 + i * 1.3) * .25, s = 7 * tw; c.save(); c.translate(x, y); c.shadowColor = "#cfe6ff"; c.shadowBlur = 12; c.fillStyle = "#fff"; c.beginPath(); for (let k = 0; k < 8; k++) { const r2 = k % 2 ? s * .28 : s, aa = k / 8 * Math.PI * 2 - Math.PI / 2; k ? c.lineTo(Math.cos(aa) * r2, Math.sin(aa) * r2) : c.moveTo(Math.cos(aa) * r2, Math.sin(aa) * r2); } c.closePath(); c.fill(); c.restore(); });
+        // a shooting star every few seconds
+        const s = ((t - 1200) % 3000) / 900; if (t > 1200 && s < 1) { const sx = W * (1.1 - s * 1.2), sy = BT + 20 + s * 140, g = c.createLinearGradient(sx, sy, sx + 120, sy - 40); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + 120, sy - 40); c.strokeStyle = g; c.lineWidth = 3; c.stroke(); c.beginPath(); c.arc(sx, sy, 3, 0, 7); c.fillStyle = "#fff"; c.fill(); }
+        c.restore();
+      }
+    },
+
+    // ---------------- Neon arcade: glowing tubes after dark ----------------
+    neon: {
+      name: "Neon arcade", sw: "#ff3fa4", pulse: true,
+      p: [{ name: "Pink", dot: "#ff3fa4", edge: "#ff9bd2" }, { name: "Cyan", dot: "#2ee6ff", edge: "#a8f6ff" }],
+      frame(c) {
+        const x0 = BL - 14, y0 = BT - 14, w = BW + 28, h = BH + 28;
+        rr(c, x0, y0, w, h, 18); c.fillStyle = "#0b0716"; c.fill();
+        c.save(); c.shadowColor = "#b14bff"; c.shadowBlur = 18; rr(c, x0 + 4, y0 + 4, w - 8, h - 8, 16); c.strokeStyle = "#c77dff"; c.lineWidth = 4; c.stroke(); c.restore();
+        holes(c, (x, y) => { c.save(); c.shadowColor = "#7b5cff"; c.shadowBlur = 10; c.beginPath(); c.arc(x, y, HOLE_R + 3, 0, 7); c.strokeStyle = "rgba(150,120,255,.85)"; c.lineWidth = 2; c.stroke(); c.restore(); });
+      },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.save(); c.shadowColor = k.dot; c.shadowBlur = 22;
+        c.beginPath(); c.arc(x, y, COIN_R - 3, 0, 7); c.fillStyle = "#0b0716"; c.fill(); c.lineWidth = 6; c.strokeStyle = k.dot; c.stroke(); c.restore();
+        c.beginPath(); c.arc(x, y, COIN_R - 3, 0, 7); c.lineWidth = 2; c.strokeStyle = k.edge; c.stroke();
+        c.beginPath(); c.arc(x, y, COIN_R - 16, 0, 7); c.lineWidth = 3; c.strokeStyle = k.dot; c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1;
+        const g = c.createRadialGradient(x, y, 0, x, y, COIN_R - 6); g.addColorStop(0, k.dot + "55"); g.addColorStop(1, k.dot + "00"); c.fillStyle = g; c.beginPath(); c.arc(x, y, COIN_R - 6, 0, 7); c.fill();
+      },
+      trail(x, y, p) { return [{ kind: "glow", x, y: y - 10, vx: 0, vy: 0, life: .5, size: COIN_R - 4, col: p === 1 ? "255,63,164" : "46,230,255" }]; },
+      land(x, y, p) { return Array.from({ length: 10 }, () => { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 3; return { kind: "spark", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .7, size: 2.5, col: p === 1 ? "255,63,164" : "46,230,255" }; }); },
+      // Scanline: a scanline sweeps the board, the four flash, and "4 IN A ROW" lights up
+      win(c, cells, t) {
+        const yy = BT + ((t / 4) % (BH + 60)) - 30, g = c.createLinearGradient(0, yy - 30, 0, yy + 30);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,.22)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(BL - 14, yy - 30, BW + 28, 60);
+        const on = Math.floor(t / 180) % 2;
+        cells.slice(0, 4).forEach(([r, col]) => { c.save(); c.shadowColor = "#fff"; c.shadowBlur = on ? 30 : 8; c.beginPath(); c.arc(cx(col), cy(r), COIN_R + 2, 0, 7); c.strokeStyle = on ? "#fff" : "#c77dff"; c.lineWidth = 3; c.stroke(); c.restore(); });
+        c.save(); c.font = "900 46px 'Courier New', monospace"; c.textAlign = "center"; c.shadowColor = "#ff3fa4"; c.shadowBlur = 20; c.fillStyle = on ? "#fff" : "#ffb3dc"; c.fillText("4 IN A ROW", W / 2, 60); c.restore();
+      }
+    }
+  };
+
+  let key = "classic";
+  try { const k = localStorage.getItem("c4Look"); if (THEMES[k]) key = k; } catch (e) {}
+  const T = () => THEMES[key];
+
+  // the frame is painted once per look; holes are punched through so discs show behind it
+  const base = {}, punched = {};
+  function baseFrame(k) { if (base[k]) return base[k]; const f = document.createElement("canvas"); f.width = CANVAS_W; f.height = CANVAS_H; THEMES[k].frame(f.getContext("2d")); return base[k] = f; }
+  function punch(c, shakeCol, shakeOffset) { c.save(); c.globalCompositeOperation = "destination-out"; holes(c, (x, y, col) => { c.beginPath(); c.arc(x + (col === shakeCol ? shakeOffset : 0), y, HOLE_R, 0, Math.PI * 2); c.fill(); }); c.restore(); }
+  function frameInto(c, shakeOffset, shakeCol) {
+    c.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    if (!shakeOffset) { if (!punched[key]) { const f = document.createElement("canvas"); f.width = CANVAS_W; f.height = CANVAS_H; const fc = f.getContext("2d"); fc.drawImage(baseFrame(key), 0, 0); punch(fc, -1, 0); punched[key] = f; } c.drawImage(punched[key], 0, 0); return; }
+    c.drawImage(baseFrame(key), 0, 0); punch(c, shakeCol, shakeOffset);
+  }
+
+  // little particles: bubbles, sparks and glows
+  let parts = [];
+  function drawParts(c) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const q = parts[i]; q.x += q.vx; q.y += q.vy;
+      if (q.kind === "bubble") { q.vy -= .02; q.vx += Math.sin(q.y / 10) * .05; q.life -= .01; }
+      else if (q.kind === "spark") { q.life -= .03; q.vx *= .95; q.vy *= .95; }
+      else q.life -= .06;
+      if (q.life <= .03) { parts.splice(i, 1); continue; }
+      if (q.kind === "bubble") { c.beginPath(); c.arc(q.x, q.y, q.size, 0, 7); c.strokeStyle = `rgba(220,250,255,${q.life})`; c.lineWidth = 1.3; c.stroke(); c.beginPath(); c.arc(q.x - q.size * .3, q.y - q.size * .3, q.size * .25, 0, 7); c.fillStyle = `rgba(255,255,255,${q.life})`; c.fill(); }
+      else if (q.kind === "spark") { c.beginPath(); c.arc(q.x, q.y, q.size * q.life, 0, 7); c.fillStyle = `rgba(${q.col},${q.life})`; c.shadowColor = `rgb(${q.col})`; c.shadowBlur = 8; c.fill(); c.shadowBlur = 0; }
+      else { c.beginPath(); c.arc(q.x, q.y, q.size, 0, 7); c.strokeStyle = `rgba(${q.col},${q.life * .5})`; c.lineWidth = 5; c.stroke(); }
+    }
+  }
+
+  // drop timing: water slows a disc into a gentle sink instead of a bounce
+  const sink = t => 1 - Math.pow(1 - t, 2.2);
+  let winT = 0;
+  return {
+    THEMES, get key() { return key; }, T,
+    frameInto,
+    dropDuration: d => d * (T().drag || 1),
+    ease: (t, bounce) => T().drag ? sink(t) : bounce(t),
+    trail(x, y, p) { if (T().trail) parts.push(...T().trail(x, y, p)); },
+    land(x, y, p) { if (T().land) parts.push(...T().land(x, y, p)); },
+    // after the frame: blinking lights, particles, and the winning animation once the last disc has landed
+    after(c, now, cells, dropping) {
+      if (T().over) T().over(c, now);
+      drawParts(c);
+      if (!cells) { winT = 0; return; }
+      if (!winT && !dropping) winT = now;
+      if (winT && T().win) { const [r0, c0] = cells[0], s = settledAt(r0, c0); T().win(c, cells, Math.max(0, now - winT), s); }
+    },
+    set(k) {
+      if (!THEMES[k]) return; key = k; parts = [];
+      try { localStorage.setItem("c4Look", k); } catch (e) {}
+    }
+  };
+  })();
+}
+
+// ---------- the look: saved on this device only ----------
+let lookKey = "classic";
+try { const k = localStorage.getItem("c4Look"); if (["classic", "reef", "cosmos", "neon"].includes(k)) lookKey = k; } catch (e) {}
+const LOOKS = {};
+function lookFor(cols, rows) {
+  const k = cols + "x" + rows + "x" + CANVAS_H;
+  if (!LOOKS[k]) {
+    const BL = MIDX - cols * CELL / 2, BT = MIDY - rows * CELL / 2, cx = c => BL + c * CELL + CELL / 2, cy = r => BT + r * CELL + CELL / 2;
+    const L = makeLook(cols, rows, CELL, BL, BT, CANVAS_W, CANVAS_H, COIN_R, HOLE_R, cx, cy);
+    L.g = { BL, BT, BW: cols * CELL, BH: rows * CELL, cx, cy };
+    LOOKS[k] = L;
+  }
+  if (LOOKS[k].key !== lookKey) LOOKS[k].set(lookKey);
+  return LOOKS[k];
+}
+const THEMES = lookFor(7, 6).THEMES;
+const look = () => THEMES[lookKey];
+function settledAt(r, c) { return (G && G.g[r] && G.g[r][c]) || 1; }
+function setLook(k) { if (!THEMES[k]) return; lookKey = k; try { localStorage.setItem("c4Look", k); } catch (e) {} refreshLook(); }
+// the page follows the look: colours, player names on the setup screen, and the chips
+function refreshLook() {
+  const t = look(), root = document.documentElement;
+  root.dataset.look = lookKey;
+  [1, 2].forEach(n => { const p = t.p[n - 1]; COLORS[n].fill = p.dot; COLORS[n].dark = p.edge; root.style.setProperty(`--p${n}`, p.dot); root.style.setProperty(`--p${n}-dark`, p.edge); });
+  document.querySelectorAll("[data-pname]").forEach(el => el.textContent = t.p[+el.dataset.pname - 1].name);
+  document.querySelectorAll(".look-chips").forEach(box => box.innerHTML = Object.entries(THEMES).map(([k, v]) => `<button type="button" class="look-chip ${k === lookKey ? "on" : ""}" data-look="${k}" aria-pressed="${k === lookKey}"><i><b style="background:${v.p[0].dot}"></b><b style="background:${v.p[1].dot}"></b></i>${v.name}</button>`).join(""));
+  if (typeof refreshUI === "function") refreshUI();
+}
+
+// ---------- house rules for power moves (the host sets these) ----------
+const UNLIMITED = 99, STEPS = [0, 1, 2, 3, 5, UNLIMITED];
+const fmtUses = v => v >= UNLIMITED ? "∞" : v === 0 ? "Off" : String(v);
+const DEFAULT_RULES = { rot: 1, swap: 1, pop: 3, unlock: 3, tie: "other" };
+let rules = { ...DEFAULT_RULES };
+try { const r = JSON.parse(localStorage.getItem("c4Rules")); if (r) rules = { ...DEFAULT_RULES, ...r }; } catch (e) {}
+const anyPower = cfg => !!cfg && (cfg.rot > 0 || cfg.swap > 0 || cfg.pop > 0);
+function describeRules(cfg) {
+  if (!anyPower(cfg)) return "No power moves";
+  const bits = [cfg.rot && `↻ ${fmtUses(cfg.rot)}`, cfg.swap && `⇅ ${fmtUses(cfg.swap)}`, cfg.pop && `⏏ ${fmtUses(cfg.pop)}`].filter(Boolean).join(" · ");
+  return `Powers each: ${bits}${cfg.unlock ? ` · unlock after ${cfg.unlock} disc${cfg.unlock === 1 ? "" : "s"} each` : ""}`;
+}
+function showRulesEditor() {
+  document.querySelectorAll(".stepper").forEach(el => {
+    const k = el.dataset.step;
+    el.querySelector("output").textContent = k === "unlock" ? (rules.unlock ? `after ${rules.unlock} each` : "from the start") : fmtUses(rules[k]);
+  });
+  document.querySelectorAll("[data-tie]").forEach(b => { b.classList.toggle("on", b.dataset.tie === rules.tie); b.setAttribute("aria-pressed", b.dataset.tie === rules.tie); });
+  const sum = document.getElementById("rulesSummary");
+  if (sum) sum.textContent = anyPower(rules) ? [rules.rot && `↻${fmtUses(rules.rot)}`, rules.swap && `⇅${fmtUses(rules.swap)}`, rules.pop && `⏏${fmtUses(rules.pop)}`].filter(Boolean).join(" ") : "Off";
+}
+document.addEventListener("click", e => {
+  const st = e.target.closest(".stepper button");
+  if (st) {
+    const k = st.closest(".stepper").dataset.step, list = k === "unlock" ? [0, 1, 2, 3, 4, 5, 6] : STEPS;
+    const i = list.indexOf(rules[k]) + (+st.dataset.d);
+    if (i >= 0 && i < list.length) rules[k] = list[i];
+  }
+  const tie = e.target.closest("[data-tie]"); if (tie) rules.tie = tie.dataset.tie;
+  if (st || tie) { try { localStorage.setItem("c4Rules", JSON.stringify(rules)); } catch (er) {} showRulesEditor(); }
+});
+
+// ---------- rules of play (pure: the same answer on every device) ----------
+const emptyBoard = (rows = 6, cols = 7) => Array.from({ length: rows }, () => Array(cols).fill(0));
+const copyBoard = g => g.map(r => r.slice());
+function lowest(g, c) { for (let r = g.length - 1; r >= 0; r--) if (!g[r][c]) return r; return -1; }
+const isFull = g => g[0].every(v => v);
+function fours(g) {
+  const R = g.length, C = g[0].length, res = { 1: null, 2: null };
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const p = g[r][c]; if (!p || res[p]) continue;
+    for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      const cells = [[r, c]]; let rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < R && cc >= 0 && cc < C && g[rr][cc] === p) { cells.push([rr, cc]); rr += dr; cc += dc; }
+      if (cells.length >= 4) { res[p] = cells; break; }
+    }
+  }
+  return res;
+}
+// turn the board a quarter (dir 1 = right, -1 = left); then every disc falls to the new bottom
+function rotated(g, dir) {
+  const R = g.length, C = g[0].length, rot = emptyBoard(C, R);
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (g[r][c]) { if (dir > 0) rot[c][R - 1 - r] = g[r][c]; else rot[C - 1 - c][r] = g[r][c]; }
+  const fin = emptyBoard(C, R), moves = [];
+  for (let c = 0; c < R; c++) { let to = C - 1; for (let r = C - 1; r >= 0; r--) if (rot[r][c]) { fin[to][c] = rot[r][c]; if (to !== r) moves.push({ p: rot[r][c], c, r: to, from: r }); to--; } }
+  return { g: fin, moves };
+}
+function swapped(g, col) { const n = copyBoard(g); for (let r = 0; r < n.length; r++) if (n[r][col]) n[r][col] = 3 - n[r][col]; return n; }
+function popped(g, col) { const n = copyBoard(g); for (let r = n.length - 1; r > 0; r--) n[r][col] = n[r - 1][col]; n[0][col] = 0; return n; }
+const kindOf = a => a.type === "rotate" ? "rot" : a.type;
+// why a player can't use a power right now ("" means they can)
+function whyBlocked(kind, st) {
+  const cfg = st.cfg || {};
+  if (!cfg[kind]) return "off";
+  const n = cfg.unlock || 0;
+  if (Math.min(st.dropped[1] || 0, st.dropped[2] || 0) < n) return `Power moves unlock once you've each dropped ${n} disc${n === 1 ? "" : "s"}`;
+  if (st.lastPower) return "No power straight after a power: this turn is a drop";
+  if (((st.uses || {})[kind] || 0) <= 0) return `No ${kind === "rot" ? "rotations" : kind === "swap" ? "column swaps" : "pop outs"} left this round`;
+  if (kind === "pop" && !st.g[st.g.length - 1].includes(st.p)) return "Pop out needs one of your discs on the bottom row";
+  if (kind === "swap" && !st.g[st.g.length - 1].some(v => v)) return "No discs to swap yet";
+  return "";
+}
+const roundState = cfg => ({ cfg, uses: { 1: { rot: cfg.rot, swap: cfg.swap, pop: cfg.pop }, 2: { rot: cfg.rot, swap: cfg.swap, pop: cfg.pop } }, dropped: { 1: 0, 2: 0 }, lastPower: false });
+const stFor = (R, p, g) => ({ cfg: R.cfg, uses: (R.uses || {})[p] || {}, dropped: R.dropped || {}, lastPower: !!R.lastPower, g, p });
+// work out the board after a move, the new round state, and whether the round is over
+function plan(a, g, R, p) {
+  const op = 3 - p, R2 = { cfg: R.cfg, uses: { 1: { ...(R.uses || {})[1] }, 2: { ...(R.uses || {})[2] } }, dropped: { 1: (R.dropped || {})[1] || 0, 2: (R.dropped || {})[2] || 0 }, lastPower: false };
+  let g2;
+  if (a.type === "drop") { g2 = copyBoard(g); g2[lowest(g, a.col)][a.col] = p; R2.dropped[p]++; }
+  else {
+    const k = kindOf(a); if (R2.uses[p][k] < UNLIMITED) R2.uses[p][k]--;
+    g2 = a.type === "rotate" ? rotated(g, a.dir).g : a.type === "swap" ? swapped(g, a.col) : popped(g, a.col);
+    R2.lastPower = true;
+  }
+  const f = fours(g2); let out = null;
+  if (a.type === "drop") { if (f[p]) out = { winner: p, cells: f[p], why: "four" }; }
+  else if (f[p] && f[op]) out = R.cfg.tie === "draw" ? { winner: "draw", cells: null, why: "both" } : { winner: op, cells: f[op], why: "backfire" };
+  else if (f[p]) out = { winner: p, cells: f[p], why: "power" };
+  else if (f[op]) out = { winner: op, cells: f[op], why: "gift" };
+  if (!out && isFull(g2) && whyBlocked("pop", stFor(R2, op, g2))) out = { winner: "draw", cells: null, why: "full" };
+  return { g: g2, R: R2, out, next: op };
+}
+function endText(out, nameOf) {
+  if (out.winner === "draw") return { title: "It's a Draw!", sub: out.why === "both" ? "A power move made four for both players." : "The board is completely full." };
+  const sub = { four: "Four in a row!", power: "Won with a power move!", gift: `That power move gave ${nameOf(out.winner)} four in a row!`, backfire: "A power move made four for both players, so it backfired." }[out.why];
+  return { title: `${nameOf(out.winner)} Wins! 🎉`, sub };
+}
+
+// ---------- what's on screen ----------
+let G = null;            // { g, rows, cols }: the board as shown
+let anim = null, mode = null, hoverCol = -1, shakeCol = -1, shakeStart = 0, winCells = null, confetti = [];
+const L = () => lookFor(G.cols, G.rows);
+function setBoard(g, tall) {
+  if (tall !== undefined && (tall ? 740 : 652) !== CANVAS_H) {
+    CANVAS_H = tall ? 740 : 652; MIDY = tall ? 404 : 364;
+    canvas.height = CANVAS_H; frameCanvas.height = CANVAS_H;
+  }
+  G = { g: copyBoard(g), rows: g.length, cols: g[0].length };
+  anim = null; mode = null; winCells = null; confetti = [];
+}
+function celebrate(cells) {
+  winCells = cells;
+  if (cells && look().confetti) { const [r, c] = cells[0]; spawnConfetti(L().g.cx(c), L().g.cy(r)); }
+}
+function disc(c, Lk, x, y, p, sx = 1, sy = 1, a = 1, rot = 0) { c.save(); c.globalAlpha *= a; c.translate(x, y); if (rot) c.rotate(rot); c.scale(sx, sy); Lk.T().disc(c, 0, 0, p); c.restore(); }
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// each look falls in its own way: classic bounces, reef sinks, cosmos floats, neon snaps
+const fallEase = t => lookKey === "reef" ? 1 - Math.pow(1 - t, 2.2) : lookKey === "cosmos" ? easeIO(t) : lookKey === "neon" ? t * t : easeOutBounce(t);
+const fallDur = rows => (lookKey === "neon" ? 180 + rows * 70 : lookKey === "cosmos" ? 520 + rows * 110 : 550 + rows * 95) * (lookKey === "reef" ? 1.5 : 1);
+function falls(list, Lk) {
+  list.forEach(f => { f.toY = Lk.g.cy(f.r); f.x = Lk.g.cx(f.c); f.dur = fallDur(Math.max(.4, (f.toY - f.fromY) / CELL)); });
+  return {
+    hide: new Set(list.map(f => f.r + "," + f.c)),
+    draw(c, el) {
+      let done = true;
+      list.forEach(f => {
+        const e = clamp01((el - (f.delay || 0)) / f.dur);
+        if (e < 1) done = false;
+        const y = f.fromY + (f.toY - f.fromY) * fallEase(e);
+        if (e > 0 && e < 1 && f.trail && Math.random() < .5) Lk.trail(f.x, y, f.p);
+        if (e >= 1 && !f.landed) { f.landed = true; Lk.land(f.x, f.toY, f.p); }
+        disc(c, Lk, f.x, y, f.p);
+      });
+      return done;
+    }
+  };
+}
+
+// play one move on screen (a drop or a power), then call done
+function playAction(a, done) {
+  const p = a.player;
+  if (a.type === "drop") {
+    const r = lowest(G.g, a.col); if (r < 0) return done();
+    const Lk = L(); G.g[r][a.col] = p;
+    const F = falls([{ p, c: a.col, r, fromY: Lk.g.BT - 50, trail: true }], Lk);
+    anim = { t0: performance.now(), hide: F.hide, under: F.draw, done };
+  } else if (a.type === "rotate") rotateAnim(a.dir, done);
+  else if (a.type === "swap") swapAnim(a.col, done);
+  else if (a.type === "pop") popAnim(a.col, done);
+  showPowers();
+}
+
+function rotateAnim(dir, done) {
+  const L0 = L(), snap = document.createElement("canvas"); snap.width = CANVAS_W; snap.height = CANVAS_H;
+  const sc = snap.getContext("2d");
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) if (G.g[r][c]) disc(sc, L0, L0.g.cx(c), L0.g.cy(r), G.g[r][c]);
+  L0.frameInto(fctx, 0, -1); sc.drawImage(frameCanvas, 0, 0);
+  const res = rotated(G.g, dir);
+  G = { g: res.g, rows: res.g.length, cols: res.g[0].length };
+  const L1 = L(); res.moves.forEach((f, i) => { f.fromY = L1.g.cy(f.from); f.delay = lookKey === "cosmos" ? (i % 5) * 90 : 0; });
+  const F = falls(res.moves, L1), spin = { classic: 750, reef: 1300, cosmos: 1100, neon: 520 }[lookKey];
+  anim = {
+    t0: performance.now(), hide: F.hide, spin,
+    full(c, el) { // the board turning; it shrinks a little mid-turn so its corners stay on screen
+      const u = clamp01(el / spin); let ang = dir * Math.PI / 2 * easeIO(u), s = 1 - .24 * Math.sin(Math.PI * u);
+      if (lookKey === "reef") { ang += Math.sin(u * Math.PI * 3) * .06 * (1 - u); if (Math.random() < .5) L1.land(MIDX + (Math.random() - .5) * 560, MIDY + (Math.random() - .5) * 560, 1); }
+      if (lookKey === "cosmos") { s = 1 - .27 * Math.sin(Math.PI * u); warp(c, Math.sin(Math.PI * u)); }
+      if (lookKey === "neon") ang = dir * Math.PI / 2 * Math.round(easeIO(u) * 5) / 5;
+      const draw = (dx, alpha) => { c.save(); c.globalAlpha = alpha; c.translate(MIDX + dx, MIDY); c.rotate(ang); c.scale(s, s); c.drawImage(snap, -MIDX, -MIDY); c.restore(); };
+      draw(0, 1);
+      if (lookKey === "neon") { c.save(); c.globalCompositeOperation = "lighter"; draw(9, .35); draw(-9, .35); c.restore(); glitch(c, u); }
+    },
+    under: (c, el) => F.draw(c, el - spin),
+    done
+  };
+}
+function warp(c, k) { // cosmos: star streaks rushing past
+  c.save(); const R = mulberry(5);
+  for (let i = 0; i < 70; i++) { const a = R() * Math.PI * 2, d0 = 60 + R() * 300, len = 20 + k * 90 * R(); c.beginPath(); c.moveTo(MIDX + Math.cos(a) * d0, MIDY + Math.sin(a) * d0); c.lineTo(MIDX + Math.cos(a) * (d0 + len), MIDY + Math.sin(a) * (d0 + len)); c.strokeStyle = `rgba(200,230,255,${.7 * k})`; c.lineWidth = 1.5; c.stroke(); }
+  c.restore();
+}
+function glitch(c, u) { // neon: torn scanlines and a flash
+  c.save(); for (let i = 0; i < 5; i++) { const y = Math.random() * CANVAS_H, h = 4 + Math.random() * 14; c.fillStyle = Math.random() < .5 ? "rgba(255,63,164,.35)" : "rgba(46,230,255,.35)"; c.fillRect(0, y, CANVAS_W, h); }
+  if (u > .85) { c.fillStyle = `rgba(255,255,255,${(1 - u) * 2})`; c.fillRect(0, 0, CANVAS_W, CANVAS_H); } c.restore();
+}
+
+function swapAnim(col, done) {
+  const Lk = L(), cells = [];
+  for (let r = 0; r < G.rows; r++) if (G.g[r][col]) cells.push({ r, from: G.g[r][col] });
+  G.g = swapped(G.g, col);
+  const dur = { classic: 1000, reef: 1400, cosmos: 1200, neon: 700 }[lookKey], x = Lk.g.cx(col), bot = Lk.g.BT + Lk.g.BH + 20, top = Lk.g.BT - 20;
+  const sweepY = el => bot - clamp01(el / dur) * (bot - top);
+  anim = {
+    t0: performance.now(), hide: new Set(cells.map(d => d.r + "," + col)),
+    under(c, el) { // each disc flips as the sweep passes it
+      const sy = sweepY(el);
+      cells.forEach(d => {
+        const y = Lk.g.cy(d.r), f = clamp01((y + 44 - sy) / 88), p = f < .5 ? d.from : 3 - d.from, flip = Math.max(.06, Math.abs(Math.cos(Math.PI * f)));
+        if (lookKey === "cosmos") disc(c, Lk, x, y - Math.sin(Math.PI * f) * 14, p, flip, 1);
+        else if (lookKey === "neon") disc(c, Lk, x, y, p, 1, 1, f > 0 && f < 1 ? (Math.random() < .5 ? .25 : 1) : 1);
+        else disc(c, Lk, x, y, p, flip, 1);
+      });
+      if (el < dur && lookKey !== "classic" && Math.random() < .6) Lk.land(x + (Math.random() - .5) * 50, sy, cells[0] ? 3 - cells[0].from : 1);
+      return el > dur + 120;
+    },
+    over(c, el) {
+      const sy = sweepY(el), k = el < dur ? 1 : clamp01(1 - (el - dur) / 300); if (!k) return;
+      c.save();
+      if (lookKey === "classic") { const g = c.createLinearGradient(0, sy - 30, 0, sy + 30); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, `rgba(255,255,255,${.75 * k})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x - 46, sy - 30, 92, 60); }
+      if (lookKey === "reef") { const g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, "rgba(180,245,255,0)"); g.addColorStop(1, `rgba(180,245,255,${.3 * k})`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 30 + Math.sin(el / 200) * 6, top); c.lineTo(x + 30 + Math.sin(el / 200) * 6, top); c.lineTo(x + 46, bot); c.lineTo(x - 46, bot); c.fill(); }
+      if (lookKey === "cosmos") { const g = c.createLinearGradient(x - 60, 0, x + 60, 0); g.addColorStop(0, "rgba(94,241,255,0)"); g.addColorStop(.5, `rgba(94,241,255,${.32 * k})`); g.addColorStop(1, "rgba(94,241,255,0)"); c.fillStyle = g; c.fillRect(x - 60, 0, 120, bot); for (let i = 0; i < 5; i++) { const yy = (el / 3 + i * 140) % (bot + 40); c.beginPath(); c.ellipse(x, bot - yy, 48, 9, 0, 0, 7); c.strokeStyle = `rgba(160,240,255,${.5 * k})`; c.lineWidth = 1.5; c.stroke(); } }
+      if (lookKey === "neon" && el < dur) { c.shadowColor = "#fff"; c.shadowBlur = 16; for (const [col2, w] of [["#2ee6ff", 5], ["#fff", 2]]) { c.beginPath(); c.moveTo(x, 0); for (let y = 0; y < sy; y += 22) c.lineTo(x + (Math.random() - .5) * 34, y); c.lineTo(x, sy); c.strokeStyle = col2; c.lineWidth = w; c.stroke(); } c.beginPath(); c.arc(x, sy, 10 + Math.random() * 8, 0, 7); c.fillStyle = "rgba(255,255,255,.8)"; c.fill(); }
+      c.restore();
+    },
+    done
+  };
+}
+
+function popAnim(col, done) {
+  const Lk = L(), R = G.rows, p = G.g[R - 1][col];
+  G.g = popped(G.g, col);
+  const list = [];
+  for (let r = 1; r < R; r++) if (G.g[r][col]) list.push({ p: G.g[r][col], c: col, r, fromY: Lk.g.cy(r - 1), delay: lookKey === "neon" ? 150 : 260 });
+  const F = falls(list, Lk), x = Lk.g.cx(col), y0 = Lk.g.cy(R - 1), out = { classic: 700, reef: 1300, cosmos: 1400, neon: 650 }[lookKey];
+  const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * Math.PI * 2 + Math.random() * .3, v: 2 + Math.random() * 4, s: 6 + Math.random() * 6 }));
+  const exit = (c, el) => { // the popped disc leaves the board
+    const u = clamp01(el / out); if (u >= 1) return;
+    if (lookKey === "classic") disc(c, Lk, x, y0 + easeIO(u) * 150, p, 1, 1, 1 - clamp01((u - .6) / .4));
+    if (lookKey === "reef") { disc(c, Lk, x + Math.sin(u * 9) * 10, y0 + u * 170, p, 1, 1, 1 - u * u); if (Math.random() < .4) Lk.land(x, y0 + u * 170, p); }
+    if (lookKey === "cosmos") { const dx = u * u * 260, dy = Math.min(u * 3, 1) * 90; disc(c, Lk, x + dx, y0 + dy - u * u * 120, p, 1 - u * .7, 1 - u * .7, 1 - u, u * 6); }
+    if (lookKey === "neon") {
+      if (u < .3) disc(c, Lk, x, y0, p, 1, 1, Math.random() < .5 ? .2 : 1);
+      else { const k = (u - .3) / .7, col2 = Lk.T().p[p - 1].dot; c.save(); c.shadowColor = col2; c.shadowBlur = 12; c.fillStyle = col2; bits.forEach(b => { c.globalAlpha = 1 - k; c.fillRect(x + Math.cos(b.a) * b.v * k * 30 - b.s / 2, y0 + Math.sin(b.a) * b.v * k * 30 - b.s / 2, b.s, b.s); }); c.restore(); }
+    }
+  };
+  const below = lookKey === "classic" || lookKey === "reef"; // these slide out under the frame
+  anim = {
+    t0: performance.now(), hide: new Set([...F.hide, (R - 1) + "," + col]),
+    under(c, el) { if (below) exit(c, el); return F.draw(c, el) && el > out; },
+    over(c, el) { if (!below) exit(c, el); },
+    done
+  };
+  if (!list.length) anim.hide.delete((R - 1) + "," + col);
+}
+
+// ---------- confetti (Classic's win) ----------
+function spawnConfetti(x, y) {
+  const colors = ["#ff4d5e", "#ffd23f", "#4fc3f7", "#7ee787", "#c792ff"];
+  for (let i = 0; i < 40; i++) {
+    const angle = Math.random() * Math.PI * 2, speed = 3 + Math.random() * 6;
+    confetti.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4, size: 5 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, life: 1 });
+  }
+}
+
+// ---------- drawing: one loop for the whole page ----------
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!G) return;
+  const Lk = L(), g = Lk.g, el = anim ? now - anim.t0 : 0;
+  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+  if (anim && anim.spin && el < anim.spin) { anim.full(ctx, el); Lk.after(ctx, now, null, true); return; }
+  const hp = !anim && !mode && hoverCol >= 0 && hoverCol < G.cols && lowest(G.g, hoverCol) >= 0 ? hoverPlayer() : 0;
+  if (hp) disc(ctx, Lk, g.cx(hoverCol), g.BT - 50, hp, 1, 1, .45);
+  const pulse = winCells && look().pulse ? 1 + Math.sin(now / 160) * .08 : 1, win = new Set((winCells || []).map(([r, c]) => r + "," + c));
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+    const k = r + "," + c;
+    if (G.g[r][c] && !(anim && anim.hide.has(k))) disc(ctx, Lk, g.cx(c), g.cy(r), G.g[r][c], win.has(k) ? pulse : 1, win.has(k) ? pulse : 1);
+  }
+  let finished = false;
+  if (anim) finished = anim.under(ctx, el);
+  let shakeOffset = 0;
+  if (shakeCol >= 0) { const age = now - shakeStart; if (age < 300) shakeOffset = Math.sin(age / 22) * 6 * (1 - age / 300); else shakeCol = -1; }
+  Lk.frameInto(fctx, shakeOffset, shakeCol); ctx.drawImage(frameCanvas, 0, 0);
+  if (anim && anim.over) anim.over(ctx, el);
+  if (mode && !anim) targets(Lk, now);
+  Lk.after(ctx, now, winCells, !!anim);
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const q = confetti[i]; q.vy += 0.18; q.x += q.vx; q.y += q.vy; q.rot += q.vr; q.life -= 0.006;
+    if (q.life <= 0) { confetti.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = q.life; ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillStyle = q.color; ctx.fillRect(-q.size / 2, -q.size / 2, q.size, q.size); ctx.restore();
+  }
+  if (anim && finished) { const a = anim; anim = null; a.done(); showPowers(); }
+}
+function targets(Lk, now) { // dashed outlines where a swap or pop out can go
+  const g = Lk.g, k = .55 + Math.sin(now / 200) * .35, p = (powerInfo() || {}).p;
+  ctx.save(); ctx.strokeStyle = look().sw === "#2f6fd8" ? "#ffffff" : COLORS[p] ? COLORS[p].fill : "#fff"; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+  if (mode === "swap") for (let col = 0; col < G.cols; col++) { if (!G.g[G.rows - 1][col]) continue; ctx.globalAlpha = col === hoverCol ? 1 : k * .6; ctx.strokeRect(g.cx(col) - 42, g.BT - 6, 84, g.BH + 12); }
+  if (mode === "pop") for (let col = 0; col < G.cols; col++) { if (G.g[G.rows - 1][col] !== p) continue; ctx.globalAlpha = col === hoverCol ? 1 : k; ctx.beginPath(); ctx.arc(g.cx(col), g.cy(G.rows - 1), COIN_R + 6, 0, 7); ctx.stroke(); }
+  ctx.restore();
+}
+
+// ---------- the power bar under the board ----------
+function showPowers() {
+  const box = document.getElementById("powers"), hint = document.getElementById("powerHint"), uses = document.getElementById("powerUses");
+  const info = typeof powerInfo === "function" ? powerInfo() : null;
+  if (!box) return;
+  if (!info || !anyPower(info.R.cfg)) { box.hidden = true; hint.textContent = ""; uses.innerHTML = ""; return; }
+  box.hidden = false;
+  const R = info.R, st = stFor(R, info.p, G.g), busy = !!anim || !info.mine, badge = v => v >= UNLIMITED ? "∞" : v;
+  const btn = (id, kind, label, icon) => {
+    if (!R.cfg[kind]) return "";
+    const why = whyBlocked(kind, st);
+    return `<button type="button" data-p="${id}" class="pw ${mode === kind ? "on" : ""}" ${why || busy ? "disabled" : ""} aria-label="${label}${id === "rotL" ? " left" : id === "rotR" ? " right" : ""}"><span class="ic">${icon}</span>${label}<b>${badge(st.uses[kind] || 0)}</b></button>`;
+  };
+  box.innerHTML = mode
+    ? `<span class="power-pick">${mode === "swap" ? "Tap a column to swap its colours" : "Tap one of your discs on the bottom row"}</span><button type="button" data-p="cancel" class="pw">Cancel</button>`
+    : btn("rotL", "rot", "Rotate", "↺") + btn("rotR", "rot", "Rotate", "↻") + btn("swap", "swap", "Swap column", "⇅") + btn("pop", "pop", "Pop out", "⏏");
+  // say why the powers are greyed out, when it's about the rules rather than running out
+  const why = info.mine && !anim ? ["rot", "swap", "pop"].map(k => whyBlocked(k, st)).find(w => w.startsWith("Power moves unlock") || w.startsWith("No power straight")) : "";
+  const all = info.mine && !anim && ["rot", "swap", "pop"].every(k => whyBlocked(k, st));
+  hint.textContent = why || (all ? "No power moves available this turn" : "");
+  uses.innerHTML = [1, 2].map(n => { const u = (R.uses || {})[n] || {}; return `<span><span class="dot p${n}" style="display:inline-block;vertical-align:middle"></span> ${escapeHtml(info.names[n])}: ${[R.cfg.rot && `↻${badge(u.rot || 0)}`, R.cfg.swap && `⇅${badge(u.swap || 0)}`, R.cfg.pop && `⏏${badge(u.pop || 0)}`].filter(Boolean).join(" ")}</span>`; }).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#powers button[data-p]"); if (!b || b.disabled) return;
+  const p = b.dataset.p;
+  if (p === "rotL" || p === "rotR") { mode = null; act({ type: "rotate", dir: p === "rotR" ? 1 : -1 }); }
+  else if (p === "cancel") mode = null;
+  else mode = mode === p ? null : p;
+  showPowers();
+});
+
+// ---------- tapping the board ----------
+function colFromEvent(e) {
+  if (!G) return -1;
+  const rect = canvas.getBoundingClientRect();
+  const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+  const x = (clientX - rect.left) * CANVAS_W / rect.width;
+  const col = Math.floor((x - L().g.BL) / CELL);
+  return (col >= 0 && col < G.cols) ? col : -1;
+}
+function onBoardTap(col) {
+  if (col < 0 || anim || !G) return;
+  if (mode === "swap") { if (G.g[G.rows - 1][col]) { mode = null; act({ type: "swap", col }); } return; }
+  if (mode === "pop") { const p = (powerInfo() || {}).p; if (G.g[G.rows - 1][col] === p) { mode = null; act({ type: "pop", col }); } return; }
+  if (lowest(G.g, col) < 0) { shakeCol = col; shakeStart = performance.now(); return; }
+  act({ type: "drop", col });
+}
+canvas.addEventListener("mousemove", e => { hoverCol = colFromEvent(e); });
+canvas.addEventListener("mouseleave", () => { hoverCol = -1; });
+canvas.addEventListener("click", e => onBoardTap(colFromEvent(e)));
+canvas.addEventListener("touchstart", e => { e.preventDefault(); onBoardTap(colFromEvent(e)); }, { passive: false });
+
+// look chips, the 🎨 button and its sheet
+document.addEventListener("click", e => {
+  const b = e.target.closest(".look-chip[data-look]"); if (b) { setLook(b.dataset.look); return; }
+  if (e.target.closest("#lookFab")) { document.getElementById("lookSheet").classList.toggle("open"); return; }
+  if (!e.target.closest("#lookSheet")) { const s = document.getElementById("lookSheet"); if (s) s.classList.remove("open"); }
+});
+
+// ==================================================================
+// ONLINE — two devices share one game in Firebase. Each move is saved
+// as an action (drop, rotate, swap or pop out) with the board it leads
+// to; both devices then play the same animation from it.
 // ==================================================================
 let uid = null;
 let gameCode = null;
@@ -217,6 +933,8 @@ let gameData = null;
 let gameRef = null;
 let myColor = null; // 1 or 2
 let opponentUid = null;
+let pending = false;       // my move is on its way to the server
+let actionQueue = [];      // moves still to animate on this device
 
 if (firebaseAvailable) {
   auth.onAuthStateChanged(u => { if (u) uid = u.uid; });
@@ -243,7 +961,8 @@ function createGame() {
     status: "lobby",
     createdAt: firebase.database.ServerValue.TIMESTAMP,
     players: { [uid]: { name: playerName, color: 1 } },
-    scores: { 1: 0, 2: 0, draw: 0 }
+    scores: { 1: 0, 2: 0, draw: 0 },
+    rules: { ...rules } // the host's house rules for power moves, fixed for this game
   }).then(() => attachGameListener()).catch(e => showError("Could not create game: " + e.message));
 }
 
@@ -274,7 +993,6 @@ function attachGameListener() {
     const players = gameData.players || {};
     myColor = players[uid] ? players[uid].color : null;
     opponentUid = Object.keys(players).find(id => id !== uid) || null;
-
     // Host: once both players are present and the round hasn't been initialized yet, start it.
     if (gameData.hostUid === uid && gameData.status === "lobby" && Object.keys(players).length === 2 && !gameData.board) {
       startRound(1);
@@ -282,41 +1000,15 @@ function attachGameListener() {
     render();
   });
 }
+function leaveGame() { location.reload(); }
 
-function leaveGame() {
-  location.reload();
-}
-
-// ==================================================================
-// GAME LOGIC (deterministic, computed client-side — the board is
-// fully public in Connect 4, so there's no hidden state to protect)
-// ==================================================================
-const COLS = 7, ROWS = 6;
-
-function emptyBoard() {
-  const b = [];
-  for (let r = 0; r < ROWS; r++) b.push(new Array(COLS).fill(0));
-  return b;
-}
-function lowestEmptyRow(boardArr, col) {
-  for (let r = ROWS - 1; r >= 0; r--) if (boardArr[r][col] === 0) return r;
-  return -1;
-}
-const WIN_DIRECTIONS = [{ dr: 0, dc: 1 }, { dr: 1, dc: 0 }, { dr: 1, dc: 1 }, { dr: 1, dc: -1 }];
-function checkWin(boardArr, row, col, player) {
-  for (const { dr, dc } of WIN_DIRECTIONS) {
-    const cells = [[row, col]];
-    let r = row + dr, c = col + dc;
-    while (r >= 0 && r < ROWS && c >= 0 && c < COLS && boardArr[r][c] === player) { cells.push([r, c]); r += dr; c += dc; }
-    r = row - dr; c = col - dc;
-    while (r >= 0 && r < ROWS && c >= 0 && c < COLS && boardArr[r][c] === player) { cells.push([r, c]); r -= dr; c -= dc; }
-    if (cells.length >= 4) return cells;
-  }
-  return null;
-}
-function isBoardFull(boardArr) { return boardArr[0].every(cell => cell !== 0); }
+// games made before power moves have no rules saved, so they play without them
+const rulesOf = d => d && d.rules ? { ...DEFAULT_RULES, ...d.rules } : { rot: 0, swap: 0, pop: 0, unlock: 0, tie: "other" };
+const roundOf = d => ({ cfg: rulesOf(d), uses: d.uses || {}, dropped: d.dropped || {}, lastPower: !!d.lastPower });
+const nameOf = n => { const e = Object.values((gameData || {}).players || {}).find(p => p.color === n); return e ? e.name : "Player " + n; };
 
 function startRound(startingPlayer) {
+  const r = roundState(rulesOf(gameData));
   gameRef.update({
     status: "playing",
     board: emptyBoard(),
@@ -324,7 +1016,12 @@ function startRound(startingPlayer) {
     startingPlayer: startingPlayer,
     winner: null,
     winCells: null,
+    endReason: null,
     lastMove: null,
+    lastAction: null,
+    uses: r.uses,
+    dropped: r.dropped,
+    lastPower: false,
     roundId: Date.now()
   });
 }
@@ -333,30 +1030,32 @@ function isMyTurn() {
   return gameData && gameData.status === "playing" && gameData.currentPlayer === myColor;
 }
 
-function attemptDrop(col) {
-  if (!gameData || !isMyTurn() || isAnimating) return;
-  const row = lowestEmptyRow(gameData.board, col);
-  if (row === -1) { shakeCol = col; shakeStart = performance.now(); return; }
-
-  const newBoard = gameData.board.map(r => r.slice());
-  newBoard[row][col] = myColor;
-  const win = checkWin(newBoard, row, col, myColor);
-  const full = isBoardFull(newBoard);
-
-  const updates = { board: newBoard, lastMove: { row, col, player: myColor, ts: Date.now() } };
-  if (win) {
+// my drop or power move: work out the result and save it; the animation plays when it comes back
+function act(a) {
+  if (!gameData || gameData.status !== "playing") return;
+  if (!isMyTurn()) { toast("Not your turn yet"); return; }
+  if (pending || anim || actionQueue.length) return;
+  const R = roundOf(gameData), board = gameData.board;
+  if (a.type === "drop" && lowest(board, a.col) < 0) return;
+  if (a.type !== "drop") { const why = whyBlocked(kindOf(a), stFor(R, myColor, board)); if (why) { toast(why === "off" ? "That power is off in this game" : why); return; } }
+  const res = plan(a, board, R, myColor);
+  const updates = {
+    board: res.g,
+    lastAction: { ...a, player: myColor, ts: Date.now() },
+    uses: res.R.uses, dropped: res.R.dropped, lastPower: res.R.lastPower
+  };
+  if (res.out) {
     updates.status = "ended";
-    updates.winner = myColor;
-    updates.winCells = win;
-    updates["scores/" + myColor] = (gameData.scores ? gameData.scores[myColor] || 0 : 0) + 1;
-  } else if (full) {
-    updates.status = "ended";
-    updates.winner = "draw";
-    updates["scores/draw"] = (gameData.scores ? gameData.scores.draw || 0 : 0) + 1;
-  } else {
-    updates.currentPlayer = myColor === 1 ? 2 : 1;
-  }
-  gameRef.update(updates).catch(e => toast("Move failed: " + e.message));
+    updates.winner = res.out.winner;
+    updates.winCells = res.out.cells || null;
+    updates.endReason = res.out.why;
+    const s = gameData.scores || {};
+    if (res.out.winner === "draw") updates["scores/draw"] = (s.draw || 0) + 1;
+    else updates["scores/" + res.out.winner] = (s[res.out.winner] || 0) + 1;
+  } else updates.currentPlayer = res.next;
+  pending = true;
+  showPowers();
+  gameRef.update(updates).catch(e => { pending = false; showPowers(); toast("Move failed: " + e.message); });
 }
 
 function playAgain() {
@@ -366,16 +1065,10 @@ function playAgain() {
   startRound(nextStarting);
 }
 
-// ==================================================================
-// RENDER ORCHESTRATION
-// ==================================================================
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
-
-function escapeHtml(str) { const d = document.createElement("div"); d.textContent = str; return d.innerHTML; }
-
 let toastTimer = null;
 function toast(msg) {
   const el = document.getElementById("toastEl");
@@ -385,8 +1078,25 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+// play queued moves one at a time; when they're done, match the server's board exactly
+function runQueue() {
+  if (anim || !actionQueue.length) return;
+  const a = actionQueue.shift();
+  playAction(a, () => {
+    if (!actionQueue.length && gameData && gameData.board && JSON.stringify(gameData.board) !== JSON.stringify(G.g)) {
+      G = { g: copyBoard(gameData.board), rows: gameData.board.length, cols: gameData.board[0].length };
+    }
+    runQueue();
+    render();
+  });
+}
+// wait until every move has finished animating on this device
+function whenIdle(fn) { if (anim || actionQueue.length) setTimeout(() => whenIdle(fn), 100); else fn(); }
+
 let lastSeenRoundId = null;
-let lastSeenMoveKey = null;
+let lastSeenActionKey = null;
+let winShownForRound = false;
+const actionKey = a => a ? [a.type, a.col, a.dir, a.player, a.ts].join("-") : null;
 
 function render() {
   if (!gameData) return;
@@ -396,16 +1106,13 @@ function render() {
     document.getElementById("lobbyCode").textContent = gameCode;
     const count = Object.keys(gameData.players || {}).length;
     document.getElementById("lobbyStatusText").textContent = count < 2 ? "Waiting for opponent to join..." : "Opponent found! Starting...";
+    document.getElementById("lobbyRules").textContent = describeRules(rulesOf(gameData));
     return;
   }
 
   showScreen("screen-game");
 
-  const players = gameData.players || {};
-  const p1Entry = Object.entries(players).find(([, p]) => p.color === 1);
-  const p2Entry = Object.entries(players).find(([, p]) => p.color === 2);
-  const p1Name = p1Entry ? p1Entry[1].name : "Player 1";
-  const p2Name = p2Entry ? p2Entry[1].name : "Player 2";
+  const p1Name = nameOf(1), p2Name = nameOf(2);
   document.getElementById("p1ScoreName").textContent = p1Name;
   document.getElementById("p2ScoreName").textContent = p2Name;
   const scores = gameData.scores || { 1: 0, 2: 0, draw: 0 };
@@ -413,56 +1120,47 @@ function render() {
   document.getElementById("p2Score").textContent = scores[2] || 0;
   document.getElementById("drawScore").textContent = scores.draw || 0;
 
-  // New round detection — reset local animation state. lastSeenMoveKey is synced to
-  // whatever lastMove already is right now (not unconditionally cleared), so a client
-  // reconnecting mid-round doesn't replay the drop animation for a move that's already
-  // reflected in the board we're about to rebuild instantly below.
-  if (gameData.roundId !== lastSeenRoundId) {
+  // A new round (or joining part-way through one): show the board as it is now, without replaying moves.
+  if (gameData.roundId !== lastSeenRoundId && gameData.board) {
     lastSeenRoundId = gameData.roundId;
-    lastSeenMoveKey = gameData.lastMove ? (gameData.lastMove.row + "-" + gameData.lastMove.col + "-" + gameData.lastMove.ts) : null;
-    settled = [];
-    winCells = null;
-    activeDrop = null;
-    isAnimating = false;
+    lastSeenActionKey = actionKey(gameData.lastAction);
+    actionQueue = []; pending = false; winShownForRound = false;
+    setBoard(gameData.board, rulesOf(gameData).rot > 0);
     document.getElementById("winOverlay").classList.remove("active");
-    if (gameData.board) rebuildSettledFromBoard(gameData.board);
   }
 
   const banner = document.getElementById("turnBanner");
   if (gameData.status === "playing") {
     const turnName = gameData.currentPlayer === 1 ? p1Name : p2Name;
-    const color = gameData.currentPlayer === 1 ? { fill: "#ff4d5e", dark: "#b2202f" } : { fill: "#ffd23f", dark: "#cf9c0a" };
+    const color = COLORS[gameData.currentPlayer];
     const isMe = gameData.currentPlayer === myColor;
     banner.innerHTML = `<span class="dot" style="background:${color.fill}; border:2px solid ${color.dark};"></span> ${isMe ? "Your turn!" : escapeHtml(turnName) + "'s turn"}`;
   }
 
-  // Animate a new confirmed move
-  const move = gameData.lastMove;
-  if (move) {
-    const key = move.row + "-" + move.col + "-" + move.ts;
-    if (key !== lastSeenMoveKey) {
-      lastSeenMoveKey = key;
-      beginDropAnimation(move.row, move.col, move.player);
-    }
+  // A new move from either player: queue its animation
+  const key = actionKey(gameData.lastAction);
+  if (key && key !== lastSeenActionKey) {
+    lastSeenActionKey = key;
+    if (gameData.lastAction.player === myColor) pending = false;
+    actionQueue.push(gameData.lastAction);
+    runQueue();
   }
 
   if (gameData.status === "ended" && !winShownForRound) {
-    winCells = gameData.winCells || null;
     winShownForRound = true;
-    const delay = winCells ? 3200 : 1600;
-    setTimeout(() => {
-      if (gameData.winner === "draw") showWinOverlay("It's a Draw!", "The board is completely full.");
-      else {
-        const winnerName = gameData.winner === 1 ? p1Name : p2Name;
-        showWinOverlay(`${winnerName} Wins! 🎉`, "Four in a row!");
-        const [wr, wc] = winCells[0];
-        spawnConfetti(colCenterX(wc), rowCenterY(wr));
-      }
-    }, delay);
+    const d = gameData, rid = d.roundId;
+    whenIdle(() => {
+      if (!gameData || gameData.roundId !== rid) return;
+      const out = { winner: d.winner, cells: d.winCells || null, why: d.endReason || (d.winner === "draw" ? "full" : "four") };
+      celebrate(out.cells);
+      const t = endText(out, nameOf);
+      // count the pause from when the last disc lands, so the winning animation always plays in full
+      setTimeout(() => { if (gameData && gameData.roundId === rid) showWinOverlay(t.title, t.sub); }, out.cells ? 3200 : 1600);
+    });
   }
   if (gameData.status === "playing") winShownForRound = false;
+  showPowers();
 }
-let winShownForRound = false;
 
 function showWinOverlay(title, sub) {
   document.getElementById("winTitle").textContent = title;
@@ -470,218 +1168,17 @@ function showWinOverlay(title, sub) {
   document.getElementById("winOverlay").classList.add("active");
 }
 
-function rebuildSettledFromBoard(boardArr) {
-  settled = [];
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      if (boardArr[r][c] !== 0) settled.push({ row: r, col: c, player: boardArr[r][c] });
-    }
-  }
+// what the engine asks of this version
+function hoverPlayer() { return isMyTurn() && !pending && !actionQueue.length ? myColor : 0; }
+function powerInfo() {
+  if (!gameData || !G || !gameData.board) return null;
+  return { R: roundOf(gameData), p: myColor, mine: isMyTurn() && !pending && !actionQueue.length, names: { 1: nameOf(1), 2: nameOf(2) } };
 }
+function refreshUI() { if (gameData) render(); }
 
-// ==================================================================
-// CANVAS BOARD — coins, bounce-drop animation, confetti, and the
-// classic punched-hole frame (rendered on its own offscreen canvas
-// so the holes are genuinely transparent rather than erasing coins
-// already drawn on the same buffer).
-// ==================================================================
-const CELL = 88, PAD_X = 24, PAD_TOP = 100, PAD_BOTTOM = 24;
-const BOARD_LEFT = PAD_X, BOARD_TOP = PAD_TOP;
-const COIN_R = 38, HOLE_R = 40;
-const CANVAS_W = COLS * CELL + PAD_X * 2;
-const CANVAS_H = PAD_TOP + ROWS * CELL + PAD_BOTTOM;
-const COLORS = { 1: { fill: "#ff4d5e", dark: "#b2202f" }, 2: { fill: "#ffd23f", dark: "#cf9c0a" } };
-
-function colCenterX(col) { return BOARD_LEFT + col * CELL + CELL / 2; }
-function rowCenterY(row) { return BOARD_TOP + row * CELL + CELL / 2; }
-
-let settled = [];
-let currentAnimPlayer = null;
-let isAnimating = false;
-let activeDrop = null;
-let hoverCol = -1;
-let shakeCol = -1, shakeStart = 0;
-let winCells = null;
-let confetti = [];
-
-const canvas = document.getElementById("board");
-const ctx = canvas.getContext("2d");
-
-const frameCanvas = document.createElement("canvas");
-frameCanvas.width = CANVAS_W;
-frameCanvas.height = CANVAS_H;
-const fctx = frameCanvas.getContext("2d");
-
-function renderFrameLayer(shakeOffset) {
-  fctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-  fctx.save();
-  fctx.fillStyle = "#2f6fd8";
-  roundRect(fctx, BOARD_LEFT - 14, BOARD_TOP - 14, COLS * CELL + 28, ROWS * CELL + 28, 22);
-  fctx.fill();
-  fctx.lineWidth = 6;
-  fctx.strokeStyle = "#1d4fa8";
-  fctx.stroke();
-  fctx.globalCompositeOperation = "destination-out";
-  for (let c = 0; c < COLS; c++) {
-    let cx = colCenterX(c);
-    if (c === shakeCol) cx += shakeOffset;
-    for (let r = 0; r < ROWS; r++) {
-      fctx.beginPath();
-      fctx.arc(cx, rowCenterY(r), HOLE_R, 0, Math.PI * 2);
-      fctx.fill();
-    }
-  }
-  fctx.restore();
-}
-
-function easeOutBounce(t) {
-  const n1 = 7.5625, d1 = 2.75;
-  if (t < 1 / d1) return n1 * t * t;
-  if (t < 2 / d1) { t -= 1.5 / d1; return n1 * t * t + 0.75; }
-  if (t < 2.5 / d1) { t -= 2.25 / d1; return n1 * t * t + 0.9375; }
-  t -= 2.625 / d1; return n1 * t * t + 0.984375;
-}
-
-function beginDropAnimation(row, col, player) {
-  const fallRows = row + 1;
-  const duration = 550 + fallRows * 95;
-  activeDrop = { col, row, player, startY: 40, targetY: rowCenterY(row), startTime: performance.now(), duration };
-  isAnimating = true;
-}
-function onDropSettled() {
-  const { row, col, player } = activeDrop;
-  settled.push({ row, col, player });
-  activeDrop = null;
-  isAnimating = false;
-}
-
-function colFromEvent(e) {
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = CANVAS_W / rect.width;
-  const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
-  const x = (clientX - rect.left) * scaleX;
-  const col = Math.floor((x - BOARD_LEFT) / CELL);
-  return (col >= 0 && col < COLS) ? col : -1;
-}
-canvas.addEventListener("mousemove", (e) => { hoverCol = colFromEvent(e); });
-canvas.addEventListener("mouseleave", () => { hoverCol = -1; });
-canvas.addEventListener("click", (e) => {
-  const col = colFromEvent(e);
-  if (col < 0) return;
-  if (!gameData || gameData.status !== "playing") return;
-  if (!isMyTurn()) { toast("Not your turn yet"); return; }
-  attemptDrop(col);
-});
-canvas.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  const col = colFromEvent(e);
-  if (col < 0) return;
-  if (!gameData || gameData.status !== "playing") return;
-  if (!isMyTurn()) { toast("Not your turn yet"); return; }
-  attemptDrop(col);
-}, { passive: false });
-
-function spawnConfetti(x, y) {
-  const colors = ["#ff4d5e", "#ffd23f", "#4fc3f7", "#7ee787", "#c792ff"];
-  for (let i = 0; i < 40; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 3 + Math.random() * 6;
-    confetti.push({
-      x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
-      size: 5 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)],
-      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, life: 1
-    });
-  }
-}
-function updateConfetti() {
-  for (let i = confetti.length - 1; i >= 0; i--) {
-    const p = confetti[i];
-    p.vy += 0.18; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.006;
-    if (p.life <= 0) confetti.splice(i, 1);
-  }
-}
-
-function drawCoin(x, y, player, scale) {
-  scale = scale || 1;
-  const c = COLORS[player];
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  ctx.beginPath();
-  ctx.ellipse(2, 4, COIN_R * 0.95, COIN_R * 0.95, 0, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(0,0,0,0.15)";
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(0, 0, COIN_R, 0, Math.PI * 2);
-  ctx.fillStyle = c.fill;
-  ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = c.dark;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(-COIN_R * 0.32, -COIN_R * 0.35, COIN_R * 0.32, COIN_R * 0.18, -0.5, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  ctx.fill();
-  ctx.restore();
-}
-
-function roundRect(c, x, y, w, h, r) {
-  c.beginPath();
-  c.moveTo(x + r, y);
-  c.arcTo(x + w, y, x + w, y + h, r);
-  c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r);
-  c.arcTo(x, y, x + w, y, r);
-  c.closePath();
-}
-
-function draw() {
-  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-
-  if (hoverCol >= 0 && !isAnimating && gameData && isMyTurn() && lowestEmptyRow(gameData.board, hoverCol) !== -1) {
-    ctx.globalAlpha = 0.45;
-    drawCoin(colCenterX(hoverCol), 40, myColor);
-    ctx.globalAlpha = 1;
-  }
-
-  settled.forEach(s => {
-    const isWinning = winCells && winCells.some(([r, c]) => r === s.row && c === s.col);
-    let scale = 1;
-    if (isWinning) scale = 1 + Math.sin(performance.now() / 160) * 0.08;
-    drawCoin(colCenterX(s.col), rowCenterY(s.row), s.player, scale);
-  });
-
-  if (activeDrop) {
-    const t = Math.min(1, (performance.now() - activeDrop.startTime) / activeDrop.duration);
-    const eased = easeOutBounce(t);
-    const y = activeDrop.startY + (activeDrop.targetY - activeDrop.startY) * eased;
-    drawCoin(colCenterX(activeDrop.col), y, activeDrop.player);
-    if (t >= 1) onDropSettled();
-  }
-
-  let shakeOffset = 0;
-  if (shakeCol >= 0) {
-    const age = performance.now() - shakeStart;
-    if (age < 300) shakeOffset = Math.sin(age / 22) * 6 * (1 - age / 300);
-    else shakeCol = -1;
-  }
-  renderFrameLayer(shakeOffset);
-  ctx.drawImage(frameCanvas, 0, 0);
-
-  confetti.forEach(p => {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.life);
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-    ctx.restore();
-  });
-  updateConfetti();
-
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
+showRulesEditor();
+refreshLook();
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
