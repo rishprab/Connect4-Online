@@ -10,29 +10,47 @@
     --p2: #ffd23f; --p2-dark: #cf9c0a;
     --board-blue: #2f6fd8; --board-dark: #1d4fa8;
     --text: #2a2540; --muted: #6c6484;
-    --card: #ffffff;
+    --card: #ffffff; --line: #ece4d2; --soft: #fff6d5; --grid-off: #e7e2f3;
   }
+  html[data-look="reef"] { --board-blue: #f2c14e; --board-dark: #9c7415; --text: #eaf8fb; --muted: #9fcfd9; --card: #0b3a55; --line: #1d5a78; --soft: #08304a; --grid-off: #164e6b; color-scheme: dark; }
+  html[data-look="cosmos"] { --board-blue: #5ef1ff; --board-dark: #1b8ea0; --text: #e6ecff; --muted: #8c96bd; --card: #151a36; --line: #2c3566; --soft: #0f1330; --grid-off: #252c55; color-scheme: dark; }
+  html[data-look="neon"] { --board-blue: #ff3fa4; --board-dark: #9a1c63; --text: #f5e9ff; --muted: #b59ad6; --card: #170b2e; --line: #4a2a7a; --soft: #120824; --grid-off: #2c1850; color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh;
-    background: linear-gradient(160deg, #fff6d5 0%, #ffe0ec 55%, #e3ecff 100%);
+    background: linear-gradient(160deg, #fff6d5 0%, #ffe0ec 55%, #e3ecff 100%) fixed;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--text);
     padding: 20px 16px 60px;
   }
+  html[data-look="reef"] body { background: radial-gradient(ellipse at 50% -10%, #3ec5d8 0%, #127a93 35%, #0a3d5c 75%, #062742 100%) fixed; }
+  html[data-look="cosmos"] body { background: radial-gradient(ellipse at 30% 20%, #1f2450 0%, #0b0d22 55%, #04050f 100%) fixed; }
+  html[data-look="neon"] body { background: linear-gradient(180deg, #120724 0%, #1d0b3a 55%, #2a0d4a 100%) fixed; }
+  html[data-look="cosmos"] body::before, html[data-look="neon"] body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+  html[data-look="cosmos"] body::before { background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #cde, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent), radial-gradient(1px 1px at 10% 85%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 45%, #fff, transparent); background-size: 300px 300px; opacity: .8; }
+  html[data-look="neon"] body::before { background: repeating-linear-gradient(90deg, rgba(199,125,255,.18) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, rgba(199,125,255,.18) 0 1px, transparent 1px 60px); -webkit-mask-image: linear-gradient(transparent 55%, #000); mask-image: linear-gradient(transparent 55%, #000); }
   .wrap { max-width: 640px; margin: 0 auto; }
   a.back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.85rem; margin-bottom: 14px; font-weight: 700; }
   h1 { font-size: 1.7rem; margin: 4px 0 2px; text-align: center; color: var(--board-dark); text-shadow: 2px 2px 0 rgba(255,255,255,0.6); }
-  p.sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 22px; text-align: center; line-height: 1.5; }
-  h2 { font-size: 1.15rem; margin: 26px 0 10px; color: var(--board-dark); }
+  html:not([data-look="classic"]) h1 { color: var(--board-blue); text-shadow: none; }
+  html[data-look="neon"] h1 { text-shadow: 0 0 14px rgba(255,63,164,.6); }
+  html[data-look="cosmos"] h1 { text-shadow: 0 0 14px rgba(94,241,255,.45); }
+  .tdots { display: inline-flex; gap: .12em; vertical-align: -.06em; margin-right: .1em; }
+  .tdots i { width: .82em; height: .82em; border-radius: 50%; background: var(--p1); box-shadow: inset 0 -.09em 0 var(--p1-dark); }
+  .tdots i + i { background: var(--p2); box-shadow: inset 0 -.09em 0 var(--p2-dark); }
+  p.sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; text-align: center; line-height: 1.5; }
+  h2 { font-size: 1.15rem; margin: 30px 0 10px; color: var(--board-dark); }
+  html:not([data-look="classic"]) h2 { color: var(--board-blue); }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  nav.toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: .85rem; font-weight: 800; margin-bottom: 6px; }
+  nav.toc a { color: var(--muted); text-decoration: none; }
 
   .card {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 14px;
+    background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 14px;
     box-shadow: 0 8px 0 rgba(0,0,0,0.06), 0 10px 22px rgba(0,0,0,0.08);
   }
+  html:not([data-look="classic"]) .card { border: 1px solid var(--line); }
   .card p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.55; }
   .card p:last-child { margin-bottom: 0; }
 
@@ -41,60 +59,106 @@
   .dot.p2 { background: var(--p2); border: 2px solid var(--p2-dark); }
 
   .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
-  .steps li {
-    counter-increment: step;
-    position: relative;
-    padding-left: 38px;
-    margin-bottom: 14px;
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
+  .steps li { counter-increment: step; position: relative; padding-left: 38px; margin-bottom: 14px; font-size: 0.92rem; line-height: 1.5; }
   .steps li:last-child { margin-bottom: 0; }
   .steps li::before {
-    content: counter(step);
-    position: absolute; left: 0; top: 0;
+    content: counter(step); position: absolute; left: 0; top: 0;
     width: 26px; height: 26px; border-radius: 50%;
-    background: #fff6d5; border: 2px solid var(--board-blue); color: var(--board-dark);
-    font-weight: 800; font-size: 0.85rem;
-    display: flex; align-items: center; justify-content: center;
+    background: var(--soft); border: 2px solid var(--board-blue); color: var(--board-dark);
+    font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center;
   }
+  html:not([data-look="classic"]) .steps li::before { color: var(--board-blue); }
   .steps li strong { color: var(--text); }
 
-  .win-grid {
-    display: grid; grid-template-columns: repeat(4, 20px); grid-auto-rows: 20px;
-    gap: 3px; margin: 6px 0;
-  }
-  .win-grid .c { width: 20px; height: 20px; border-radius: 50%; background: #e7e2f3; }
+  .win-grid { display: grid; grid-template-columns: repeat(4, 20px); grid-auto-rows: 20px; gap: 3px; margin: 6px 0; }
+  .win-grid .c { width: 20px; height: 20px; border-radius: 50%; background: var(--grid-off); }
   .win-grid .c.on { background: var(--p1); border: 2px solid var(--p1-dark); }
   .direction-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .direction-row:last-child { margin-bottom: 0; }
   .direction-row .label { font-weight: 800; font-size: 0.88rem; flex-shrink: 0; width: 92px; }
 
-  .mode-badge {
-    display: inline-block; font-size: 0.72rem; font-weight: 800;
-    padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
-  }
+  .mode-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; vertical-align: middle; }
   .mode-badge.offline { background: #ffe6c2; color: #9c5a00; }
-  .mode-badge.online { background: #d6e9ff; color: var(--board-dark); }
-
+  .mode-badge.online { background: #d6e9ff; color: #1d4fa8; }
   .tip { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+
+  /* look chips */
+  .look-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  button.look-chip { font: inherit; font-weight: 800; cursor: pointer; padding: 8px 12px 8px 8px; display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; border-radius: 99px; background: var(--card); color: var(--text); border: 2px solid var(--line); min-height: 42px; }
+  button.look-chip.on { border-color: var(--board-blue); box-shadow: 0 0 0 2px var(--board-blue); }
+  button.look-chip i { display: inline-flex; }
+  button.look-chip i b { width: 16px; height: 16px; border-radius: 50%; display: block; margin-right: -4px; border: 2px solid rgba(0,0,0,.25); }
+  .look-bar { margin: 0 0 8px; }
+  .look-bar small { display: block; text-align: center; color: var(--muted); font-size: .78rem; font-weight: 700; margin-top: 6px; }
+
+  /* the looks table */
+  .looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 480px) { .looks { grid-template-columns: 1fr; } }
+  .look-card { border: 2px solid var(--line); border-radius: 14px; padding: 12px; font-size: .86rem; line-height: 1.45; cursor: pointer; background: var(--card); color: var(--text); text-align: left; font-family: inherit; }
+  .look-card.on { border-color: var(--board-blue); }
+  .look-card b { display: block; font-size: .95rem; margin-bottom: 4px; }
+  .look-card .pair { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 4px; }
+  .look-card em { color: var(--muted); font-style: normal; }
+
+  /* demos: one live board moves between these */
+  .demo-slot { position: relative; margin: 12px auto 4px; max-width: 420px; cursor: pointer; }
+  .demo-slot > img { display: block; width: 100%; opacity: .55; filter: saturate(.8); }
+  .demo-slot > .try { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--board-blue); color: #fff; font-weight: 800; padding: 10px 16px; border-radius: 99px; font-size: .9rem; box-shadow: 0 6px 16px rgba(0,0,0,.25); pointer-events: none; white-space: nowrap; }
+  html[data-look="reef"] .demo-slot > .try, html[data-look="cosmos"] .demo-slot > .try { color: #062742; }
+  .demo-slot.live { cursor: default; }
+  .demo-slot.live > img, .demo-slot.live > .try { display: none; }
+  #demo { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 12px 10px; }
+  #demoTurn { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 1rem; min-height: 24px; }
+  #demoHint { text-align: center; color: var(--muted); font-size: .86rem; font-weight: 700; margin: 6px 4px 0; line-height: 1.4; min-height: 2.4em; }
+  #demo canvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; }
+  .demo-foot { display: flex; justify-content: center; margin-top: 8px; }
+  #demoReset { font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; padding: 8px 14px; border-radius: 12px; background: var(--card); color: var(--text); border: 2px solid var(--line); }
+
+  .power-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .power-bar[hidden] { display: none; }
+  button.pw { font: inherit; font-weight: 800; cursor: pointer; padding: 9px 12px; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; min-height: 46px; background: var(--card); color: var(--text); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); border-radius: 12px; }
+  button.pw .ic { font-size: 1.15rem; line-height: 1; }
+  button.pw b { background: var(--board-blue); color: #fff; border-radius: 99px; padding: 0 8px; font-size: .78rem; }
+  html[data-look="reef"] button.pw b, html[data-look="cosmos"] button.pw b { color: #062742; }
+  button.pw.on { border-color: var(--board-blue); box-shadow: 0 0 0 2px var(--board-blue); }
+  button.pw:disabled { opacity: .4; cursor: default; box-shadow: none; }
+  .power-pick { align-self: center; font-weight: 800; color: var(--board-blue); }
+  html[data-look="classic"] .power-pick { color: var(--board-dark); }
+  .power-hint { color: var(--muted); font-size: .82rem; font-weight: 700; text-align: center; min-height: 0; margin: 6px 0 0; }
+  .power-hint:empty { display: none; }
+  .power-uses { display: none; }
+
+  .rule-list { list-style: none; padding: 0; margin: 0; }
+  .rule-list li { padding: 8px 0 8px 30px; position: relative; font-size: .92rem; line-height: 1.5; border-top: 1px solid var(--line); }
+  .rule-list li:first-child { border-top: 0; padding-top: 0; }
+  .rule-list li span.ic { position: absolute; left: 0; width: 22px; text-align: center; font-weight: 900; color: var(--board-blue); }
+  html[data-look="classic"] .rule-list li span.ic { color: var(--board-dark); }
+  .power-head { display: flex; align-items: center; gap: 10px; }
+  .power-head .big { font-size: 1.4rem; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--soft); border: 2px solid var(--line); flex: none; }
+  .tie-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <a class="back" href="javascript:window.close()">← Close this tab</a>
-  <h1>🔴🟡 How to Play Connect 4</h1>
+  <h1><span class="tdots" aria-hidden="true"><i></i><i></i></span> How to Play Connect 4</h1>
   <p class="sub">Drop your discs, block your opponent, and get four in a row before they do. Simple to learn — surprisingly hard to master.</p>
+  <nav class="toc"><a href="#basics">Basics</a><a href="#looks">Board looks</a><a href="#power-moves">Power moves</a><a href="#modes">Offline & online</a></nav>
+  <div class="look-bar">
+    <div class="look-chips"></div>
+    <small>This page uses your board look. Changing it here changes it in the game too.</small>
+  </div>
 
-  <h2>The basics</h2>
+  <h2 id="basics">The basics</h2>
   <div class="card">
     <ol class="steps">
-      <li>Two players take turns. <strong>Red</strong> and <strong>Yellow</strong> — Red always goes first in a fresh match.</li>
+      <li>Two players take turns. <strong data-name="1">Red</strong> and <strong data-name="2">Yellow</strong> — <span data-name="1">Red</span> always goes first in a fresh match.</li>
       <li>On your turn, drop a disc into any column. It falls straight down and lands on top of whatever's already there (or the floor, if the column's empty).</li>
       <li>First player to line up <strong>four discs in a row</strong> — horizontally, vertically, or diagonally — wins instantly.</li>
       <li>If the whole board fills up with nobody connecting four, it's a draw.</li>
     </ol>
+    <div class="demo-slot" data-demo="basics"><img alt="An empty board"><span class="try">▶ Try it</span></div>
   </div>
 
   <h2>Ways to win</h2>
@@ -125,25 +189,825 @@
 
   <h2>Reading the board</h2>
   <div class="card">
-    <p>Hover (or tap) a column to see where your disc would land before you commit. Once it drops, watch it bounce into place — the game always plays out the fall honestly based on exactly what's stacked underneath, so a bouncier landing just means it had further to fall.</p>
-    <p>A winning line gets a little pulsing glow so it's obvious at a glance, and yes, there's confetti. You earned it.</p>
+    <p>Hover (or tap) a column to see where your disc would land before you commit. Once it drops, watch it land — the game always plays out the fall honestly based on exactly what's stacked underneath, so a longer fall just means it had further to go.</p>
+    <p>A winning line gets its own celebration, and it depends on your board look. Classic still has confetti. You earned it.</p>
   </div>
 
-  <h2>Playing offline <span class="mode-badge offline">Pass & Play</span></h2>
+  <h2 id="looks">Board looks</h2>
   <div class="card">
-    <p>One device, two players, passed back and forth. Enter both names at the start (or leave them blank for "Player 1" and "Player 2"), then just take turns tapping columns on the same screen.</p>
-    <p>The scoreboard keeps track across as many rounds as you want — hit <strong>Play Again</strong> after each game to start a fresh board, and who drops first alternates each round so it stays fair.</p>
+    <p>Pick a look on the setup screen, or any time mid-game with the 🎨 button in the top-left corner. It changes the frame, the discs, how they fall and how a win is celebrated. The rules don't change.</p>
+    <p>Your look is saved on your device. Online, each player picks their own, so your opponent might be playing on a different-looking board. It's still the same game.</p>
+  </div>
+  <div class="looks">
+    <button type="button" class="look-card" data-look-card="classic"><b>Classic</b><span class="pair"><span class="dot" style="background:#ff4d5e;border:2px solid #b2202f"></span>Red vs <span class="dot" style="background:#ffd23f;border:2px solid #cf9c0a"></span>Yellow</span>The original blue board. Discs bounce into place.<br><em>Win: the four pulse and confetti flies.</em></button>
+    <button type="button" class="look-card" data-look-card="reef"><b>Shipwreck reef</b><span class="pair"><span class="dot" style="background:#ff8a7a;border:2px solid #b8473b"></span>Coral vs <span class="dot" style="background:#f2c14e;border:2px solid #9c7415"></span>Doubloon</span>Sunken planks and brass portholes. Discs sink slowly through the water, trailing bubbles.<br><em>Win: sunbeams break through onto the four.</em></button>
+    <button type="button" class="look-card" data-look-card="cosmos"><b>Cosmos</b><span class="pair"><span class="dot" style="background:#e0573b;border:2px solid #7d2412"></span>Mars vs <span class="dot" style="background:#e8c070;border:2px solid #8a6526"></span>Jupiter</span>A space-station panel. Planets drop with a comet trail.<br><em>Win: the board goes dark and the four join up as a constellation.</em></button>
+    <button type="button" class="look-card" data-look-card="neon"><b>Neon arcade</b><span class="pair"><span class="dot" style="background:#ff3fa4;border:2px solid #ff9bd2"></span>Pink vs <span class="dot" style="background:#2ee6ff;border:2px solid #a8f6ff"></span>Cyan</span>Glowing tubes after dark. Discs land in a burst of sparks.<br><em>Win: a scanline sweeps the board and "4 IN A ROW" lights up.</em></button>
+  </div>
+  <div class="card">
+    <h3>See each win</h3>
+    <p>Pick a look above, then finish the row.</p>
+    <div class="demo-slot" data-demo="looks"><img alt="A board one disc from a win"><span class="try">▶ Try it</span></div>
+  </div>
+
+  <h2 id="power-moves">Power moves</h2>
+  <div class="card">
+    <p>Power moves are optional twists. Instead of dropping a disc on your turn, you can rotate the board, swap a column's colours, or pop out one of your discs. Each player only gets a few per round, so pick your moment.</p>
+    <p>Whoever sets up the game chooses how many of each power players get (or switches one off), when powers unlock, and what happens if a power makes four for both players. Look for <strong>⚡ Power moves</strong> on the setup screen offline, or under your name when you create an online game.</p>
+  </div>
+
+  <div class="card">
+    <div class="power-head"><span class="big">↻</span><h3>Rotate the board</h3></div>
+    <p>Turn the whole board a quarter turn left ↺ or right ↻. Everything then falls to the new bottom. The board becomes 6 wide and 7 tall, and the next rotation turns it back.</p>
+    <p>Rotating can turn a spread-out row into a stacked column. It can also scramble your opponent's plans, or your own.</p>
+    <div class="demo-slot" data-demo="rotate"><img alt="A board ready to rotate"><span class="try">▶ Try it</span></div>
+  </div>
+
+  <div class="card">
+    <div class="power-head"><span class="big">⇅</span><h3>Swap a column</h3></div>
+    <p>Pick any column with discs in it, and every disc in it changes to the other colour. It's your best way to break up a threat that's about to win, or to steal one.</p>
+    <div class="demo-slot" data-demo="swap"><img alt="A board with a stacked threat"><span class="try">▶ Try it</span></div>
+  </div>
+
+  <div class="card">
+    <div class="power-head"><span class="big">⏏</span><h3>Pop out</h3></div>
+    <p>Pull one of <strong>your own</strong> discs out of the bottom row. Everything above it in that column slides down one space, which can complete lines you couldn't reach before.</p>
+    <p>If the board fills up, the game isn't a draw while the next player can still pop a disc out.</p>
+    <div class="demo-slot" data-demo="pop"><img alt="A board ready for a pop out"><span class="try">▶ Try it</span></div>
+  </div>
+
+  <div class="card">
+    <h3>The rules that keep powers fair</h3>
+    <ul class="rule-list">
+      <li><span class="ic">1</span><strong>A power uses your turn.</strong> You use it instead of dropping a disc.</li>
+      <li><span class="ic">2</span><strong>Limited uses.</strong> Both players get the same number of each power per round. Your uses left are shown on each button.</li>
+      <li><span class="ic">3</span><strong>Locked for the opening.</strong> By default, powers unlock once you've each dropped 3 discs.</li>
+      <li><span class="ic">4</span><strong>No two powers in a row.</strong> After anyone uses a power, the next turn has to be a normal drop.</li>
+      <li><span class="ic">5</span><strong>Careful what you set up.</strong> If your power gives only your opponent four in a row, they win.</li>
+      <li><span class="ic">6</span><strong>Four for both?</strong> If a power makes four for both players at once, the game's setup decides: by default the other player wins (the power backfired), or it can be a draw.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Try a backfire</h3>
+    <p>Choose the rule, then rotate.</p>
+    <div class="tie-row"><button type="button" class="look-chip on" data-btie="other">The other player wins</button><button type="button" class="look-chip" data-btie="draw">It's a draw</button></div>
+    <div class="demo-slot" data-demo="backfire"><img alt="A board where rotating makes four for both"><span class="try">▶ Try it</span></div>
+  </div>
+
+  <h2 id="modes">Playing offline <span class="mode-badge offline">Pass & Play</span></h2>
+  <div class="card">
+    <p>One device, two players, passed back and forth. Enter both names at the start (or leave them blank for "Player 1" and "Player 2"), pick a board look, set up power moves if you want them, then take turns tapping columns on the same screen.</p>
+    <p>The scoreboard keeps track across as many rounds as you want — hit <strong>Play Again</strong> after each game to start a fresh board (and fresh power moves), and who drops first alternates each round so it stays fair. <strong>New Match</strong> takes you back to setup to change the rules.</p>
   </div>
 
   <h2>Playing online <span class="mode-badge online">Two Devices</span></h2>
   <div class="card">
     <p>One player creates a game and gets a short room code; the other enters that code to join. Once you're both in, the board appears automatically — no separate "ready up" step needed.</p>
-    <p>The banner at the top always tells you whose turn it is. You can only drop into a column when it's genuinely your turn — tapping out of turn just gives you a gentle reminder instead of doing anything.</p>
+    <p>The player who creates the game sets the power moves for both players, and the waiting screen shows what they chose. Each player still picks their own board look.</p>
+    <p>The banner at the top always tells you whose turn it is. You can only drop a disc or use a power when it's genuinely your turn — tapping out of turn just gives you a gentle reminder instead of doing anything. Your opponent's moves play out on your screen too, power moves included.</p>
     <p>Got disconnected or refreshed the page? Just reopen the game with the same room code — you'll drop right back into your seat with the board exactly as you left it.</p>
   </div>
 
   <p class="tip" style="text-align:center; margin-top:24px;">Four in a row. That's the whole game. Go get them.</p>
 
 </div>
+
+<!-- the live demo board; it moves into whichever demo is in view -->
+<div id="demo">
+  <div id="demoTurn"></div>
+  <p id="demoHint"></p>
+  <canvas id="board" width="664" height="652" aria-label="Demo board"></canvas>
+  <div class="power-bar" id="powers" hidden></div>
+  <p class="power-hint" id="powerHint"></p>
+  <div class="power-uses" id="powerUses"></div>
+  <div class="demo-foot"><button type="button" id="demoReset">↺ Reset</button></div>
+</div>
+
+<script>
+const HELP_PAGE = true;
+// ==================================================================
+// BOARD ENGINE — shared by the pass-and-play and online versions.
+// The board, the power moves (rotate, swap column, pop out), the rules
+// that decide a winner, and the drawing and animation for each look.
+// ==================================================================
+const CELL = 88, COIN_R = 38, HOLE_R = 40, CANVAS_W = 664, MIDX = 332;
+// the canvas is taller when rotations are on, so a 6 × 7 board also fits
+let CANVAS_H = 652, MIDY = 364;
+const canvas = document.getElementById("board"), ctx = canvas.getContext("2d");
+const frameCanvas = document.createElement("canvas"); frameCanvas.width = CANVAS_W; frameCanvas.height = CANVAS_H;
+const fctx = frameCanvas.getContext("2d");
+const COLORS = { 1: { fill: "#ff4d5e", dark: "#b2202f" }, 2: { fill: "#ffd23f", dark: "#cf9c0a" } };
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function easeOutBounce(t) {
+  const n1 = 7.5625, d1 = 2.75;
+  if (t < 1 / d1) return n1 * t * t;
+  if (t < 2 / d1) { t -= 1.5 / d1; return n1 * t * t + 0.75; }
+  if (t < 2.5 / d1) { t -= 2.25 / d1; return n1 * t * t + 0.9375; }
+  t -= 2.625 / d1; return n1 * t * t + 0.984375;
+}
+function escapeHtml(str) { const d = document.createElement("div"); d.textContent = str; return d.innerHTML; }
+
+function makeLook(COLS, ROWS, CELL, BOARD_LEFT, BOARD_TOP, CANVAS_W, CANVAS_H, COIN_R, HOLE_R, colCenterX, rowCenterY) {
+  return (() => {
+  const BL = BOARD_LEFT, BT = BOARD_TOP, BW = COLS * CELL, BH = ROWS * CELL, W = CANVAS_W, cx = colCenterX, cy = rowCenterY;
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const holes = (c, f) => { for (let col = 0; col < COLS; col++) for (let r = 0; r < ROWS; r++) f(cx(col), cy(r), col, r); };
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const line4 = cells => cells.slice(0, 4).map(([r, col]) => [cx(col), cy(r)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+
+  const THEMES = {
+    classic: {
+      name: "Classic", sw: "#2f6fd8",
+      p: [{ name: "Red", dot: "#ff4d5e", edge: "#b2202f" }, { name: "Yellow", dot: "#ffd23f", edge: "#cf9c0a" }],
+      frame(c) { c.fillStyle = "#2f6fd8"; rr(c, BL - 14, BT - 14, BW + 28, BH + 28, 22); c.fill(); c.lineWidth = 6; c.strokeStyle = "#1d4fa8"; c.stroke(); },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.beginPath(); c.ellipse(x + 2, y + 4, COIN_R * .95, COIN_R * .95, 0, 0, Math.PI * 2); c.fillStyle = "rgba(0,0,0,0.15)"; c.fill();
+        c.beginPath(); c.arc(x, y, COIN_R, 0, Math.PI * 2); c.fillStyle = k.dot; c.fill(); c.lineWidth = 4; c.strokeStyle = k.edge; c.stroke();
+        c.beginPath(); c.ellipse(x - COIN_R * .32, y - COIN_R * .35, COIN_R * .32, COIN_R * .18, -.5, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,0.45)"; c.fill();
+      },
+      pulse: true, confetti: true
+    },
+
+    // ---------------- Shipwreck reef: sunken planks, brass portholes, coral and doubloons ----------------
+    reef: {
+      name: "Shipwreck reef", sw: "#127a93", drag: 1.5,
+      p: [{ name: "Coral", dot: "#ff8a7a", edge: "#b8473b" }, { name: "Doubloon", dot: "#f2c14e", edge: "#9c7415" }],
+      frame(c) {
+        const R = rng(11), x0 = BL - 16, y0 = BT - 16, w = BW + 32, h = BH + 32;
+        c.save(); rr(c, x0, y0, w, h, 10); c.clip();
+        const pw = w / 9;
+        for (let i = 0; i < 9; i++) {
+          const g = c.createLinearGradient(x0 + i * pw, 0, x0 + (i + 1) * pw, 0), base = ["#4d6b5e", "#577566", "#45625a", "#5d7a69"][i % 4];
+          g.addColorStop(0, base); g.addColorStop(.5, "#6c8a76"); g.addColorStop(1, base); c.fillStyle = g; c.fillRect(x0 + i * pw, y0, pw, h);
+          for (let k = 0; k < 7; k++) { c.beginPath(); const gx = x0 + i * pw + 6 + R() * (pw - 12); c.moveTo(gx, y0); c.bezierCurveTo(gx + (R() - .5) * 10, y0 + h * .3, gx + (R() - .5) * 10, y0 + h * .7, gx + (R() - .5) * 6, y0 + h); c.strokeStyle = "rgba(20,40,32,.25)"; c.lineWidth = 1; c.stroke(); }
+          c.fillStyle = "rgba(10,25,20,.55)"; c.fillRect(x0 + i * pw, y0, 2, h);
+        }
+        // barnacles and sprigs of coral
+        for (let i = 0; i < 60; i++) { const px = x0 + R() * w, py = y0 + R() * h, s = 2 + R() * 5; c.beginPath(); c.arc(px, py, s, 0, 7); c.fillStyle = "#d9d2bf"; c.fill(); c.beginPath(); c.arc(px, py, s * .45, 0, 7); c.fillStyle = "#6f6a5c"; c.fill(); }
+        for (let i = 0; i < 14; i++) { const px = x0 + R() * w, py = y0 + h - R() * 40; for (let b = 0; b < 4; b++) { c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + (R() - .5) * 20, py - 10, px + (R() - .5) * 16, py - 14 - R() * 12); c.strokeStyle = ["#ff7e6b", "#ff9ec2", "#ffb36b"][i % 3]; c.lineWidth = 3; c.lineCap = "round"; c.stroke(); } }
+        // brass porthole round each hole
+        holes(c, (x, y) => {
+          c.beginPath(); c.arc(x, y, HOLE_R + 7, 0, 7); const g = c.createLinearGradient(x - 40, y - 40, x + 40, y + 40); g.addColorStop(0, "#f6d27a"); g.addColorStop(.5, "#b8862b"); g.addColorStop(1, "#7a561a"); c.fillStyle = g; c.fill();
+          for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; c.beginPath(); c.arc(x + Math.cos(a) * (HOLE_R + 3.5), y + Math.sin(a) * (HOLE_R + 3.5), 1.8, 0, 7); c.fillStyle = "#5c3f10"; c.fill(); }
+        });
+        c.restore();
+        // seaweed up the sides
+        [[x0 + 4, 1], [x0 + w - 4, -1]].forEach(([sx, d]) => { for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(sx + d * k * 5, y0 + h); for (let s = 1; s <= 10; s++) c.lineTo(sx + d * k * 5 + Math.sin(s * .9 + k) * 6, y0 + h - s * 16); c.strokeStyle = ["#3e8f4f", "#56a95e", "#2f7343"][k]; c.lineWidth = 4; c.lineCap = "round"; c.stroke(); } });
+      },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.beginPath(); c.arc(x + 2, y + 4, COIN_R * .95, 0, 7); c.fillStyle = "rgba(0,20,30,.3)"; c.fill();
+        const g = c.createRadialGradient(x - 10, y - 12, 4, x, y, COIN_R); g.addColorStop(0, p === 1 ? "#ffc4b8" : "#fff0b0"); g.addColorStop(.75, k.dot); g.addColorStop(1, k.edge);
+        c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = 3; c.strokeStyle = k.edge; c.stroke();
+        if (p === 1) { // a sand dollar's five-petal flower
+          for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 - Math.PI / 2; c.beginPath(); c.ellipse(x + Math.cos(a) * 14, y + Math.sin(a) * 14, 11, 4, a, 0, 7); c.strokeStyle = "rgba(140,50,40,.55)"; c.lineWidth = 2; c.stroke(); }
+          c.beginPath(); c.arc(x, y, 3, 0, 7); c.fillStyle = "rgba(140,50,40,.6)"; c.fill();
+        } else { // a doubloon's stamped cross and rim
+          c.beginPath(); c.arc(x, y, COIN_R - 6, 0, 7); c.strokeStyle = "rgba(120,80,10,.6)"; c.lineWidth = 2; c.setLineDash([3, 3]); c.stroke(); c.setLineDash([]);
+          c.fillStyle = "rgba(130,90,15,.55)"; c.fillRect(x - 3, y - 18, 6, 36); c.fillRect(x - 18, y - 3, 36, 6);
+          [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { c.beginPath(); c.arc(x + a * 11, y + b * 11, 3, 0, 7); c.fill(); });
+        }
+        c.beginPath(); c.ellipse(x - 12, y - 14, 10, 5, -.5, 0, 7); c.fillStyle = "rgba(255,255,255,.4)"; c.fill();
+      },
+      // bubbles trail a sinking disc and rise when it settles
+      trail(x, y) { return Math.random() < .5 ? [{ kind: "bubble", x: x + (Math.random() - .5) * 30, y: y - 20, vx: 0, vy: -.8, life: .7, size: 2 + Math.random() * 3 }] : []; },
+      land(x, y) { return Array.from({ length: 10 }, () => ({ kind: "bubble", x: x + (Math.random() - .5) * 40, y: y + Math.random() * 20, vx: (Math.random() - .5) * .4, vy: -1 - Math.random() * 1.5, life: 1, size: 2 + Math.random() * 5 })); },
+      // Sunbeams: shafts of sunlight break through the water onto the four, with bubbles streaming up
+      win(c, cells, t) {
+        const pts = line4(cells), fade = clamp01(t / 700);
+        c.save(); c.globalCompositeOperation = "lighter";
+        pts.forEach(([x, y], i) => { const sway = Math.sin(t / 900 + i) * 14, g = c.createLinearGradient(0, 0, 0, y + 40); g.addColorStop(0, `rgba(200,245,255,${.5 * fade})`); g.addColorStop(1, "rgba(200,245,255,0)"); c.beginPath(); c.moveTo(x - 16 + sway, 0); c.lineTo(x + 16 + sway, 0); c.lineTo(x + 46, y + 40); c.lineTo(x - 46, y + 40); c.closePath(); c.fillStyle = g; c.fill(); });
+        c.restore();
+        pts.forEach(([x, y], i) => { for (let k = 0; k < 7; k++) { const u = ((t / 1600) + k / 7 + i * .13) % 1, bx = x + Math.sin(u * 12 + k) * 10, by = y - 10 - u * (y - 10), s = 2 + (k % 3) * 2; c.beginPath(); c.arc(bx, by, s, 0, 7); c.strokeStyle = `rgba(230,252,255,${(1 - u) * fade})`; c.lineWidth = 1.3; c.stroke(); } });
+        pts.forEach(([x, y]) => { c.save(); c.shadowColor = "#d6fbff"; c.shadowBlur = 24; c.beginPath(); c.arc(x, y, COIN_R + 2, 0, 7); c.strokeStyle = `rgba(214,251,255,${.8 * fade})`; c.lineWidth = 2.5; c.stroke(); c.restore(); });
+      }
+    },
+
+    // ---------------- Cosmos: a space-station panel and two planets ----------------
+    cosmos: {
+      name: "Cosmos", sw: "#1f2450",
+      p: [{ name: "Mars", dot: "#e0573b", edge: "#7d2412" }, { name: "Jupiter", dot: "#e8c070", edge: "#8a6526" }],
+      frame(c) {
+        const x0 = BL - 16, y0 = BT - 16, w = BW + 32, h = BH + 32;
+        const g = c.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, "#3b4458"); g.addColorStop(1, "#232938");
+        rr(c, x0, y0, w, h, 14); c.fillStyle = g; c.fill(); c.lineWidth = 4; c.strokeStyle = "#11151f"; c.stroke();
+        c.save(); rr(c, x0, y0, w, h, 14); c.clip();
+        for (let i = 1; i < 4; i++) { c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(x0 + w * i / 4, y0, 2, h); c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(x0 + w * i / 4 + 2, y0, 1, h); }
+        for (let x = x0 + 8; x < x0 + w; x += 22) [y0 + 6, y0 + h - 6].forEach(yy => { c.beginPath(); c.arc(x, yy, 2.2, 0, 7); c.fillStyle = "#8994a8"; c.fill(); });
+        c.save(); c.beginPath(); c.rect(x0, y0 + h - 12, w, 12); c.clip(); for (let x = x0 - 20; x < x0 + w; x += 18) { c.beginPath(); c.moveTo(x, y0 + h); c.lineTo(x + 9, y0 + h - 12); c.lineTo(x + 18, y0 + h - 12); c.lineTo(x + 9, y0 + h); c.closePath(); c.fillStyle = "#f2c230"; c.fill(); } c.restore();
+        // a glowing airlock ring round each hole
+        holes(c, (x, y) => {
+          c.beginPath(); c.arc(x, y, HOLE_R + 6, 0, 7); c.fillStyle = "#1a1f2b"; c.fill();
+          c.beginPath(); c.arc(x, y, HOLE_R + 3, 0, 7); c.strokeStyle = "#5ef1ff"; c.lineWidth = 2.5; c.shadowColor = "#5ef1ff"; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
+          for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; c.fillStyle = "#59647a"; c.fillRect(x + Math.cos(a) * (HOLE_R + 5) - 2, y + Math.sin(a) * (HOLE_R + 5) - 2, 4, 4); }
+        });
+        c.restore();
+      },
+      // three little lights blink along the top of the panel
+      over(c, t) { [[BL - 6, BT - 8], [BL + BW + 6, BT - 8], [BL + BW / 2, BT - 8]].forEach(([x, y], i) => { const on = Math.floor(t / 600 + i) % 3 === 0; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = on ? ["#ff5e7a", "#4ade80", "#5ef1ff"][i] : "#3a4256"; c.shadowColor = c.fillStyle; c.shadowBlur = on ? 10 : 0; c.fill(); c.shadowBlur = 0; }); },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1], R = rng(p * 17);
+        c.save(); c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.clip();
+        const g = c.createRadialGradient(x - 12, y - 14, 3, x, y, COIN_R * 1.1); g.addColorStop(0, p === 1 ? "#ff9b7a" : "#fff1c8"); g.addColorStop(.6, k.dot); g.addColorStop(1, k.edge); c.fillStyle = g; c.fillRect(x - COIN_R, y - COIN_R, COIN_R * 2, COIN_R * 2);
+        if (p === 1) { for (let i = 0; i < 6; i++) { const px = x + (R() - .5) * 50, py = y + (R() - .5) * 50, s = 3 + R() * 6; c.beginPath(); c.arc(px, py, s, 0, 7); c.fillStyle = "rgba(110,30,15,.45)"; c.fill(); c.beginPath(); c.arc(px - 1, py - 1, s * .7, 0, 7); c.fillStyle = "rgba(255,170,140,.25)"; c.fill(); } }
+        else { [[-22, 6, "#b9864a"], [-8, 5, "#d9a964"], [6, 7, "#a86f3a"], [20, 4, "#c89452"]].forEach(([dy, hh, col]) => { c.beginPath(); c.moveTo(x - COIN_R, y + dy); c.bezierCurveTo(x - 10, y + dy + 4, x + 10, y + dy - 4, x + COIN_R, y + dy); c.lineWidth = hh; c.strokeStyle = col; c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1; }); c.beginPath(); c.ellipse(x + 10, y + 10, 7, 4.5, 0, 0, 7); c.fillStyle = "#b5532e"; c.fill(); }
+        const sh = c.createLinearGradient(x - COIN_R, y - COIN_R, x + COIN_R, y + COIN_R); sh.addColorStop(.5, "rgba(0,0,20,0)"); sh.addColorStop(1, "rgba(0,0,20,.55)"); c.fillStyle = sh; c.fillRect(x - COIN_R, y - COIN_R, COIN_R * 2, COIN_R * 2);
+        c.restore();
+        c.beginPath(); c.arc(x, y, COIN_R, 0, 7); c.strokeStyle = "rgba(160,220,255,.5)"; c.lineWidth = 1.5; c.stroke();
+      },
+      // a comet trail on the way down, a spark on landing
+      trail(x, y, p) { return [{ kind: "spark", x: x + (Math.random() - .5) * 16, y: y - COIN_R * .6, vx: (Math.random() - .5) * .6, vy: -.5 - Math.random(), life: .8, size: 3 + Math.random() * 3, col: p === 1 ? "255,140,100" : "255,220,140" }]; },
+      land(x, y) { return Array.from({ length: 12 }, () => { const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 2; return { kind: "spark", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .8, size: 2 + Math.random() * 2, col: "160,230,255" }; }); },
+      // Constellation: the board dims to deep space and the four join in a zig-zagging star pattern
+      win(c, cells, t, p) {
+        const pts = line4(cells), d = clamp01(t / 600);
+        c.save(); c.fillStyle = `rgba(4,6,20,${.55 * d})`; c.fillRect(BL - 16, BT - 16, BW + 32, BH + 32);
+        const R = rng(12); for (let i = 0; i < 60; i++) { const x = BL - 10 + R() * (BW + 20), y = BT - 10 + R() * (BH + 20), tw = (Math.sin(t / 300 + i * 2.1) + 1) / 2; c.beginPath(); c.arc(x, y, .8 + tw * 1.4, 0, 7); c.fillStyle = `rgba(255,255,255,${d * (.3 + tw * .7)})`; c.fill(); }
+        pts.forEach(([x, y]) => { this.disc(c, x, y, p); c.beginPath(); c.arc(x, y, COIN_R + 6, 0, 7); c.strokeStyle = `rgba(255,255,255,${.6 * d})`; c.lineWidth = 1.5; c.stroke(); });
+        // extra stars between the planets, nudged to either side of the line (always inside the board)
+        const Rz = rng(cells.slice(0, 4).map(([r, c2]) => r * 7 + c2).reduce((m, v) => m + v, 0) + 3), route = [pts[0]];
+        for (let i = 0; i < 3; i++) {
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, n = 1 + (Rz() < .55 ? 1 : 0);
+          for (let k = 1; k <= n; k++) { const f = k / (n + 1) + (Rz() - .5) * .12; let off = (Rz() < .5 ? -1 : 1) * (24 + Rz() * 26); const inside = o => { const x = ax + dx * f + nx * o, y = ay + dy * f + ny * o; return x > BL + 12 && x < BL + BW - 12 && y > BT + 12 && y < BT + BH - 12; }; if (!inside(off)) off = -off; route.push([ax + dx * f + nx * off, ay + dy * f + ny * off, true]); }
+          route.push(pts[i + 1]);
+        }
+        const u = clamp01((t - 500) / 1600), segs = route.length - 1;
+        c.setLineDash([3, 7]); c.lineCap = "round"; c.strokeStyle = "rgba(220,235,255,.95)"; c.lineWidth = 2.5;
+        for (let i = 0; i < segs; i++) { const f = clamp01(u * segs - i); if (!f) continue; const [ax, ay] = route[i], [bx, by] = route[i + 1]; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); c.stroke(); }
+        c.setLineDash([]);
+        route.forEach(([x, y, star], i) => { if (!star || u * segs < i - .2) return; const tw = .75 + Math.sin(t / 180 + i * 1.3) * .25, s = 7 * tw; c.save(); c.translate(x, y); c.shadowColor = "#cfe6ff"; c.shadowBlur = 12; c.fillStyle = "#fff"; c.beginPath(); for (let k = 0; k < 8; k++) { const r2 = k % 2 ? s * .28 : s, aa = k / 8 * Math.PI * 2 - Math.PI / 2; k ? c.lineTo(Math.cos(aa) * r2, Math.sin(aa) * r2) : c.moveTo(Math.cos(aa) * r2, Math.sin(aa) * r2); } c.closePath(); c.fill(); c.restore(); });
+        // a shooting star every few seconds
+        const s = ((t - 1200) % 3000) / 900; if (t > 1200 && s < 1) { const sx = W * (1.1 - s * 1.2), sy = BT + 20 + s * 140, g = c.createLinearGradient(sx, sy, sx + 120, sy - 40); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + 120, sy - 40); c.strokeStyle = g; c.lineWidth = 3; c.stroke(); c.beginPath(); c.arc(sx, sy, 3, 0, 7); c.fillStyle = "#fff"; c.fill(); }
+        c.restore();
+      }
+    },
+
+    // ---------------- Neon arcade: glowing tubes after dark ----------------
+    neon: {
+      name: "Neon arcade", sw: "#ff3fa4", pulse: true,
+      p: [{ name: "Pink", dot: "#ff3fa4", edge: "#ff9bd2" }, { name: "Cyan", dot: "#2ee6ff", edge: "#a8f6ff" }],
+      frame(c) {
+        const x0 = BL - 14, y0 = BT - 14, w = BW + 28, h = BH + 28;
+        rr(c, x0, y0, w, h, 18); c.fillStyle = "#0b0716"; c.fill();
+        c.save(); c.shadowColor = "#b14bff"; c.shadowBlur = 18; rr(c, x0 + 4, y0 + 4, w - 8, h - 8, 16); c.strokeStyle = "#c77dff"; c.lineWidth = 4; c.stroke(); c.restore();
+        holes(c, (x, y) => { c.save(); c.shadowColor = "#7b5cff"; c.shadowBlur = 10; c.beginPath(); c.arc(x, y, HOLE_R + 3, 0, 7); c.strokeStyle = "rgba(150,120,255,.85)"; c.lineWidth = 2; c.stroke(); c.restore(); });
+      },
+      disc(c, x, y, p) {
+        const k = this.p[p - 1];
+        c.save(); c.shadowColor = k.dot; c.shadowBlur = 22;
+        c.beginPath(); c.arc(x, y, COIN_R - 3, 0, 7); c.fillStyle = "#0b0716"; c.fill(); c.lineWidth = 6; c.strokeStyle = k.dot; c.stroke(); c.restore();
+        c.beginPath(); c.arc(x, y, COIN_R - 3, 0, 7); c.lineWidth = 2; c.strokeStyle = k.edge; c.stroke();
+        c.beginPath(); c.arc(x, y, COIN_R - 16, 0, 7); c.lineWidth = 3; c.strokeStyle = k.dot; c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1;
+        const g = c.createRadialGradient(x, y, 0, x, y, COIN_R - 6); g.addColorStop(0, k.dot + "55"); g.addColorStop(1, k.dot + "00"); c.fillStyle = g; c.beginPath(); c.arc(x, y, COIN_R - 6, 0, 7); c.fill();
+      },
+      trail(x, y, p) { return [{ kind: "glow", x, y: y - 10, vx: 0, vy: 0, life: .5, size: COIN_R - 4, col: p === 1 ? "255,63,164" : "46,230,255" }]; },
+      land(x, y, p) { return Array.from({ length: 10 }, () => { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 3; return { kind: "spark", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .7, size: 2.5, col: p === 1 ? "255,63,164" : "46,230,255" }; }); },
+      // Scanline: a scanline sweeps the board, the four flash, and "4 IN A ROW" lights up
+      win(c, cells, t) {
+        const yy = BT + ((t / 4) % (BH + 60)) - 30, g = c.createLinearGradient(0, yy - 30, 0, yy + 30);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,.22)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(BL - 14, yy - 30, BW + 28, 60);
+        const on = Math.floor(t / 180) % 2;
+        cells.slice(0, 4).forEach(([r, col]) => { c.save(); c.shadowColor = "#fff"; c.shadowBlur = on ? 30 : 8; c.beginPath(); c.arc(cx(col), cy(r), COIN_R + 2, 0, 7); c.strokeStyle = on ? "#fff" : "#c77dff"; c.lineWidth = 3; c.stroke(); c.restore(); });
+        c.save(); c.font = "900 46px 'Courier New', monospace"; c.textAlign = "center"; c.shadowColor = "#ff3fa4"; c.shadowBlur = 20; c.fillStyle = on ? "#fff" : "#ffb3dc"; c.fillText("4 IN A ROW", W / 2, 60); c.restore();
+      }
+    }
+  };
+
+  let key = "classic";
+  try { const k = localStorage.getItem("c4Look"); if (THEMES[k]) key = k; } catch (e) {}
+  const T = () => THEMES[key];
+
+  // the frame is painted once per look; holes are punched through so discs show behind it
+  const base = {}, punched = {};
+  function baseFrame(k) { if (base[k]) return base[k]; const f = document.createElement("canvas"); f.width = CANVAS_W; f.height = CANVAS_H; THEMES[k].frame(f.getContext("2d")); return base[k] = f; }
+  function punch(c, shakeCol, shakeOffset) { c.save(); c.globalCompositeOperation = "destination-out"; holes(c, (x, y, col) => { c.beginPath(); c.arc(x + (col === shakeCol ? shakeOffset : 0), y, HOLE_R, 0, Math.PI * 2); c.fill(); }); c.restore(); }
+  function frameInto(c, shakeOffset, shakeCol) {
+    c.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    if (!shakeOffset) { if (!punched[key]) { const f = document.createElement("canvas"); f.width = CANVAS_W; f.height = CANVAS_H; const fc = f.getContext("2d"); fc.drawImage(baseFrame(key), 0, 0); punch(fc, -1, 0); punched[key] = f; } c.drawImage(punched[key], 0, 0); return; }
+    c.drawImage(baseFrame(key), 0, 0); punch(c, shakeCol, shakeOffset);
+  }
+
+  // little particles: bubbles, sparks and glows
+  let parts = [];
+  function drawParts(c) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const q = parts[i]; q.x += q.vx; q.y += q.vy;
+      if (q.kind === "bubble") { q.vy -= .02; q.vx += Math.sin(q.y / 10) * .05; q.life -= .01; }
+      else if (q.kind === "spark") { q.life -= .03; q.vx *= .95; q.vy *= .95; }
+      else q.life -= .06;
+      if (q.life <= .03) { parts.splice(i, 1); continue; }
+      if (q.kind === "bubble") { c.beginPath(); c.arc(q.x, q.y, q.size, 0, 7); c.strokeStyle = `rgba(220,250,255,${q.life})`; c.lineWidth = 1.3; c.stroke(); c.beginPath(); c.arc(q.x - q.size * .3, q.y - q.size * .3, q.size * .25, 0, 7); c.fillStyle = `rgba(255,255,255,${q.life})`; c.fill(); }
+      else if (q.kind === "spark") { c.beginPath(); c.arc(q.x, q.y, q.size * q.life, 0, 7); c.fillStyle = `rgba(${q.col},${q.life})`; c.shadowColor = `rgb(${q.col})`; c.shadowBlur = 8; c.fill(); c.shadowBlur = 0; }
+      else { c.beginPath(); c.arc(q.x, q.y, q.size, 0, 7); c.strokeStyle = `rgba(${q.col},${q.life * .5})`; c.lineWidth = 5; c.stroke(); }
+    }
+  }
+
+  // drop timing: water slows a disc into a gentle sink instead of a bounce
+  const sink = t => 1 - Math.pow(1 - t, 2.2);
+  let winT = 0;
+  return {
+    THEMES, get key() { return key; }, T,
+    frameInto,
+    dropDuration: d => d * (T().drag || 1),
+    ease: (t, bounce) => T().drag ? sink(t) : bounce(t),
+    trail(x, y, p) { if (T().trail) parts.push(...T().trail(x, y, p)); },
+    land(x, y, p) { if (T().land) parts.push(...T().land(x, y, p)); },
+    // after the frame: blinking lights, particles, and the winning animation once the last disc has landed
+    after(c, now, cells, dropping) {
+      if (T().over) T().over(c, now);
+      drawParts(c);
+      if (!cells) { winT = 0; return; }
+      if (!winT && !dropping) winT = now;
+      if (winT && T().win) { const [r0, c0] = cells[0], s = settledAt(r0, c0); T().win(c, cells, Math.max(0, now - winT), s); }
+    },
+    set(k) {
+      if (!THEMES[k]) return; key = k; parts = [];
+      try { localStorage.setItem("c4Look", k); } catch (e) {}
+    }
+  };
+  })();
+}
+
+// ---------- the look: saved on this device only ----------
+let lookKey = "classic";
+try { const k = localStorage.getItem("c4Look"); if (["classic", "reef", "cosmos", "neon"].includes(k)) lookKey = k; } catch (e) {}
+const LOOKS = {};
+function lookFor(cols, rows) {
+  const k = cols + "x" + rows + "x" + CANVAS_H;
+  if (!LOOKS[k]) {
+    const BL = MIDX - cols * CELL / 2, BT = MIDY - rows * CELL / 2, cx = c => BL + c * CELL + CELL / 2, cy = r => BT + r * CELL + CELL / 2;
+    const L = makeLook(cols, rows, CELL, BL, BT, CANVAS_W, CANVAS_H, COIN_R, HOLE_R, cx, cy);
+    L.g = { BL, BT, BW: cols * CELL, BH: rows * CELL, cx, cy };
+    LOOKS[k] = L;
+  }
+  if (LOOKS[k].key !== lookKey) LOOKS[k].set(lookKey);
+  return LOOKS[k];
+}
+const THEMES = lookFor(7, 6).THEMES;
+const look = () => THEMES[lookKey];
+function settledAt(r, c) { return (G && G.g[r] && G.g[r][c]) || 1; }
+function setLook(k) { if (!THEMES[k]) return; lookKey = k; try { localStorage.setItem("c4Look", k); } catch (e) {} refreshLook(); }
+// the page follows the look: colours, player names on the setup screen, and the chips
+function refreshLook() {
+  const t = look(), root = document.documentElement;
+  root.dataset.look = lookKey;
+  [1, 2].forEach(n => { const p = t.p[n - 1]; COLORS[n].fill = p.dot; COLORS[n].dark = p.edge; root.style.setProperty(`--p${n}`, p.dot); root.style.setProperty(`--p${n}-dark`, p.edge); });
+  document.querySelectorAll("[data-pname]").forEach(el => el.textContent = t.p[+el.dataset.pname - 1].name);
+  document.querySelectorAll(".look-chips").forEach(box => box.innerHTML = Object.entries(THEMES).map(([k, v]) => `<button type="button" class="look-chip ${k === lookKey ? "on" : ""}" data-look="${k}" aria-pressed="${k === lookKey}"><i><b style="background:${v.p[0].dot}"></b><b style="background:${v.p[1].dot}"></b></i>${v.name}</button>`).join(""));
+  if (typeof refreshUI === "function") refreshUI();
+}
+
+// ---------- house rules for power moves (the host sets these) ----------
+const UNLIMITED = 99, STEPS = [0, 1, 2, 3, 5, UNLIMITED];
+const fmtUses = v => v >= UNLIMITED ? "∞" : v === 0 ? "Off" : String(v);
+const DEFAULT_RULES = { rot: 1, swap: 1, pop: 3, unlock: 3, tie: "other" };
+let rules = { ...DEFAULT_RULES };
+try { const r = JSON.parse(localStorage.getItem("c4Rules")); if (r) rules = { ...DEFAULT_RULES, ...r }; } catch (e) {}
+const anyPower = cfg => !!cfg && (cfg.rot > 0 || cfg.swap > 0 || cfg.pop > 0);
+function describeRules(cfg) {
+  if (!anyPower(cfg)) return "No power moves";
+  const bits = [cfg.rot && `↻ ${fmtUses(cfg.rot)}`, cfg.swap && `⇅ ${fmtUses(cfg.swap)}`, cfg.pop && `⏏ ${fmtUses(cfg.pop)}`].filter(Boolean).join(" · ");
+  return `Powers each: ${bits}${cfg.unlock ? ` · unlock after ${cfg.unlock} disc${cfg.unlock === 1 ? "" : "s"} each` : ""}`;
+}
+function showRulesEditor() {
+  document.querySelectorAll(".stepper").forEach(el => {
+    const k = el.dataset.step;
+    el.querySelector("output").textContent = k === "unlock" ? (rules.unlock ? `after ${rules.unlock} each` : "from the start") : fmtUses(rules[k]);
+  });
+  document.querySelectorAll("[data-tie]").forEach(b => { b.classList.toggle("on", b.dataset.tie === rules.tie); b.setAttribute("aria-pressed", b.dataset.tie === rules.tie); });
+  const sum = document.getElementById("rulesSummary");
+  if (sum) sum.textContent = anyPower(rules) ? [rules.rot && `↻${fmtUses(rules.rot)}`, rules.swap && `⇅${fmtUses(rules.swap)}`, rules.pop && `⏏${fmtUses(rules.pop)}`].filter(Boolean).join(" ") : "Off";
+}
+document.addEventListener("click", e => {
+  const st = e.target.closest(".stepper button");
+  if (st) {
+    const k = st.closest(".stepper").dataset.step, list = k === "unlock" ? [0, 1, 2, 3, 4, 5, 6] : STEPS;
+    const i = list.indexOf(rules[k]) + (+st.dataset.d);
+    if (i >= 0 && i < list.length) rules[k] = list[i];
+  }
+  const tie = e.target.closest("[data-tie]"); if (tie) rules.tie = tie.dataset.tie;
+  if (st || tie) { try { localStorage.setItem("c4Rules", JSON.stringify(rules)); } catch (er) {} showRulesEditor(); }
+});
+
+// ---------- rules of play (pure: the same answer on every device) ----------
+const emptyBoard = (rows = 6, cols = 7) => Array.from({ length: rows }, () => Array(cols).fill(0));
+const copyBoard = g => g.map(r => r.slice());
+function lowest(g, c) { for (let r = g.length - 1; r >= 0; r--) if (!g[r][c]) return r; return -1; }
+const isFull = g => g[0].every(v => v);
+function fours(g) {
+  const R = g.length, C = g[0].length, res = { 1: null, 2: null };
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const p = g[r][c]; if (!p || res[p]) continue;
+    for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      const cells = [[r, c]]; let rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < R && cc >= 0 && cc < C && g[rr][cc] === p) { cells.push([rr, cc]); rr += dr; cc += dc; }
+      if (cells.length >= 4) { res[p] = cells; break; }
+    }
+  }
+  return res;
+}
+// turn the board a quarter (dir 1 = right, -1 = left); then every disc falls to the new bottom
+function rotated(g, dir) {
+  const R = g.length, C = g[0].length, rot = emptyBoard(C, R);
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (g[r][c]) { if (dir > 0) rot[c][R - 1 - r] = g[r][c]; else rot[C - 1 - c][r] = g[r][c]; }
+  const fin = emptyBoard(C, R), moves = [];
+  for (let c = 0; c < R; c++) { let to = C - 1; for (let r = C - 1; r >= 0; r--) if (rot[r][c]) { fin[to][c] = rot[r][c]; if (to !== r) moves.push({ p: rot[r][c], c, r: to, from: r }); to--; } }
+  return { g: fin, moves };
+}
+function swapped(g, col) { const n = copyBoard(g); for (let r = 0; r < n.length; r++) if (n[r][col]) n[r][col] = 3 - n[r][col]; return n; }
+function popped(g, col) { const n = copyBoard(g); for (let r = n.length - 1; r > 0; r--) n[r][col] = n[r - 1][col]; n[0][col] = 0; return n; }
+const kindOf = a => a.type === "rotate" ? "rot" : a.type;
+// why a player can't use a power right now ("" means they can)
+function whyBlocked(kind, st) {
+  const cfg = st.cfg || {};
+  if (!cfg[kind]) return "off";
+  const n = cfg.unlock || 0;
+  if (Math.min(st.dropped[1] || 0, st.dropped[2] || 0) < n) return `Power moves unlock once you've each dropped ${n} disc${n === 1 ? "" : "s"}`;
+  if (st.lastPower) return "No power straight after a power: this turn is a drop";
+  if (((st.uses || {})[kind] || 0) <= 0) return `No ${kind === "rot" ? "rotations" : kind === "swap" ? "column swaps" : "pop outs"} left this round`;
+  if (kind === "pop" && !st.g[st.g.length - 1].includes(st.p)) return "Pop out needs one of your discs on the bottom row";
+  if (kind === "swap" && !st.g[st.g.length - 1].some(v => v)) return "No discs to swap yet";
+  return "";
+}
+const roundState = cfg => ({ cfg, uses: { 1: { rot: cfg.rot, swap: cfg.swap, pop: cfg.pop }, 2: { rot: cfg.rot, swap: cfg.swap, pop: cfg.pop } }, dropped: { 1: 0, 2: 0 }, lastPower: false });
+const stFor = (R, p, g) => ({ cfg: R.cfg, uses: (R.uses || {})[p] || {}, dropped: R.dropped || {}, lastPower: !!R.lastPower, g, p });
+// work out the board after a move, the new round state, and whether the round is over
+function plan(a, g, R, p) {
+  const op = 3 - p, R2 = { cfg: R.cfg, uses: { 1: { ...(R.uses || {})[1] }, 2: { ...(R.uses || {})[2] } }, dropped: { 1: (R.dropped || {})[1] || 0, 2: (R.dropped || {})[2] || 0 }, lastPower: false };
+  let g2;
+  if (a.type === "drop") { g2 = copyBoard(g); g2[lowest(g, a.col)][a.col] = p; R2.dropped[p]++; }
+  else {
+    const k = kindOf(a); if (R2.uses[p][k] < UNLIMITED) R2.uses[p][k]--;
+    g2 = a.type === "rotate" ? rotated(g, a.dir).g : a.type === "swap" ? swapped(g, a.col) : popped(g, a.col);
+    R2.lastPower = true;
+  }
+  const f = fours(g2); let out = null;
+  if (a.type === "drop") { if (f[p]) out = { winner: p, cells: f[p], why: "four" }; }
+  else if (f[p] && f[op]) out = R.cfg.tie === "draw" ? { winner: "draw", cells: null, why: "both" } : { winner: op, cells: f[op], why: "backfire" };
+  else if (f[p]) out = { winner: p, cells: f[p], why: "power" };
+  else if (f[op]) out = { winner: op, cells: f[op], why: "gift" };
+  if (!out && isFull(g2) && whyBlocked("pop", stFor(R2, op, g2))) out = { winner: "draw", cells: null, why: "full" };
+  return { g: g2, R: R2, out, next: op };
+}
+function endText(out, nameOf) {
+  if (out.winner === "draw") return { title: "It's a Draw!", sub: out.why === "both" ? "A power move made four for both players." : "The board is completely full." };
+  const sub = { four: "Four in a row!", power: "Won with a power move!", gift: `That power move gave ${nameOf(out.winner)} four in a row!`, backfire: "A power move made four for both players, so it backfired." }[out.why];
+  return { title: `${nameOf(out.winner)} Wins! 🎉`, sub };
+}
+
+// ---------- what's on screen ----------
+let G = null;            // { g, rows, cols }: the board as shown
+let anim = null, mode = null, hoverCol = -1, shakeCol = -1, shakeStart = 0, winCells = null, confetti = [];
+const L = () => lookFor(G.cols, G.rows);
+function setBoard(g, tall) {
+  if (tall !== undefined && (tall ? 740 : 652) !== CANVAS_H) {
+    CANVAS_H = tall ? 740 : 652; MIDY = tall ? 404 : 364;
+    canvas.height = CANVAS_H; frameCanvas.height = CANVAS_H;
+  }
+  G = { g: copyBoard(g), rows: g.length, cols: g[0].length };
+  anim = null; mode = null; winCells = null; confetti = [];
+}
+function celebrate(cells) {
+  winCells = cells;
+  if (cells && look().confetti) { const [r, c] = cells[0]; spawnConfetti(L().g.cx(c), L().g.cy(r)); }
+}
+function disc(c, Lk, x, y, p, sx = 1, sy = 1, a = 1, rot = 0) { c.save(); c.globalAlpha *= a; c.translate(x, y); if (rot) c.rotate(rot); c.scale(sx, sy); Lk.T().disc(c, 0, 0, p); c.restore(); }
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// each look falls in its own way: classic bounces, reef sinks, cosmos floats, neon snaps
+const fallEase = t => lookKey === "reef" ? 1 - Math.pow(1 - t, 2.2) : lookKey === "cosmos" ? easeIO(t) : lookKey === "neon" ? t * t : easeOutBounce(t);
+const fallDur = rows => (lookKey === "neon" ? 180 + rows * 70 : lookKey === "cosmos" ? 520 + rows * 110 : 550 + rows * 95) * (lookKey === "reef" ? 1.5 : 1);
+function falls(list, Lk) {
+  list.forEach(f => { f.toY = Lk.g.cy(f.r); f.x = Lk.g.cx(f.c); f.dur = fallDur(Math.max(.4, (f.toY - f.fromY) / CELL)); });
+  return {
+    hide: new Set(list.map(f => f.r + "," + f.c)),
+    draw(c, el) {
+      let done = true;
+      list.forEach(f => {
+        const e = clamp01((el - (f.delay || 0)) / f.dur);
+        if (e < 1) done = false;
+        const y = f.fromY + (f.toY - f.fromY) * fallEase(e);
+        if (e > 0 && e < 1 && f.trail && Math.random() < .5) Lk.trail(f.x, y, f.p);
+        if (e >= 1 && !f.landed) { f.landed = true; Lk.land(f.x, f.toY, f.p); }
+        disc(c, Lk, f.x, y, f.p);
+      });
+      return done;
+    }
+  };
+}
+
+// play one move on screen (a drop or a power), then call done
+function playAction(a, done) {
+  const p = a.player;
+  if (a.type === "drop") {
+    const r = lowest(G.g, a.col); if (r < 0) return done();
+    const Lk = L(); G.g[r][a.col] = p;
+    const F = falls([{ p, c: a.col, r, fromY: Lk.g.BT - 50, trail: true }], Lk);
+    anim = { t0: performance.now(), hide: F.hide, under: F.draw, done };
+  } else if (a.type === "rotate") rotateAnim(a.dir, done);
+  else if (a.type === "swap") swapAnim(a.col, done);
+  else if (a.type === "pop") popAnim(a.col, done);
+  showPowers();
+}
+
+function rotateAnim(dir, done) {
+  const L0 = L(), snap = document.createElement("canvas"); snap.width = CANVAS_W; snap.height = CANVAS_H;
+  const sc = snap.getContext("2d");
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) if (G.g[r][c]) disc(sc, L0, L0.g.cx(c), L0.g.cy(r), G.g[r][c]);
+  L0.frameInto(fctx, 0, -1); sc.drawImage(frameCanvas, 0, 0);
+  const res = rotated(G.g, dir);
+  G = { g: res.g, rows: res.g.length, cols: res.g[0].length };
+  const L1 = L(); res.moves.forEach((f, i) => { f.fromY = L1.g.cy(f.from); f.delay = lookKey === "cosmos" ? (i % 5) * 90 : 0; });
+  const F = falls(res.moves, L1), spin = { classic: 750, reef: 1300, cosmos: 1100, neon: 520 }[lookKey];
+  anim = {
+    t0: performance.now(), hide: F.hide, spin,
+    full(c, el) { // the board turning; it shrinks a little mid-turn so its corners stay on screen
+      const u = clamp01(el / spin); let ang = dir * Math.PI / 2 * easeIO(u), s = 1 - .24 * Math.sin(Math.PI * u);
+      if (lookKey === "reef") { ang += Math.sin(u * Math.PI * 3) * .06 * (1 - u); if (Math.random() < .5) L1.land(MIDX + (Math.random() - .5) * 560, MIDY + (Math.random() - .5) * 560, 1); }
+      if (lookKey === "cosmos") { s = 1 - .27 * Math.sin(Math.PI * u); warp(c, Math.sin(Math.PI * u)); }
+      if (lookKey === "neon") ang = dir * Math.PI / 2 * Math.round(easeIO(u) * 5) / 5;
+      const draw = (dx, alpha) => { c.save(); c.globalAlpha = alpha; c.translate(MIDX + dx, MIDY); c.rotate(ang); c.scale(s, s); c.drawImage(snap, -MIDX, -MIDY); c.restore(); };
+      draw(0, 1);
+      if (lookKey === "neon") { c.save(); c.globalCompositeOperation = "lighter"; draw(9, .35); draw(-9, .35); c.restore(); glitch(c, u); }
+    },
+    under: (c, el) => F.draw(c, el - spin),
+    done
+  };
+}
+function warp(c, k) { // cosmos: star streaks rushing past
+  c.save(); const R = mulberry(5);
+  for (let i = 0; i < 70; i++) { const a = R() * Math.PI * 2, d0 = 60 + R() * 300, len = 20 + k * 90 * R(); c.beginPath(); c.moveTo(MIDX + Math.cos(a) * d0, MIDY + Math.sin(a) * d0); c.lineTo(MIDX + Math.cos(a) * (d0 + len), MIDY + Math.sin(a) * (d0 + len)); c.strokeStyle = `rgba(200,230,255,${.7 * k})`; c.lineWidth = 1.5; c.stroke(); }
+  c.restore();
+}
+function glitch(c, u) { // neon: torn scanlines and a flash
+  c.save(); for (let i = 0; i < 5; i++) { const y = Math.random() * CANVAS_H, h = 4 + Math.random() * 14; c.fillStyle = Math.random() < .5 ? "rgba(255,63,164,.35)" : "rgba(46,230,255,.35)"; c.fillRect(0, y, CANVAS_W, h); }
+  if (u > .85) { c.fillStyle = `rgba(255,255,255,${(1 - u) * 2})`; c.fillRect(0, 0, CANVAS_W, CANVAS_H); } c.restore();
+}
+
+function swapAnim(col, done) {
+  const Lk = L(), cells = [];
+  for (let r = 0; r < G.rows; r++) if (G.g[r][col]) cells.push({ r, from: G.g[r][col] });
+  G.g = swapped(G.g, col);
+  const dur = { classic: 1000, reef: 1400, cosmos: 1200, neon: 700 }[lookKey], x = Lk.g.cx(col), bot = Lk.g.BT + Lk.g.BH + 20, top = Lk.g.BT - 20;
+  const sweepY = el => bot - clamp01(el / dur) * (bot - top);
+  anim = {
+    t0: performance.now(), hide: new Set(cells.map(d => d.r + "," + col)),
+    under(c, el) { // each disc flips as the sweep passes it
+      const sy = sweepY(el);
+      cells.forEach(d => {
+        const y = Lk.g.cy(d.r), f = clamp01((y + 44 - sy) / 88), p = f < .5 ? d.from : 3 - d.from, flip = Math.max(.06, Math.abs(Math.cos(Math.PI * f)));
+        if (lookKey === "cosmos") disc(c, Lk, x, y - Math.sin(Math.PI * f) * 14, p, flip, 1);
+        else if (lookKey === "neon") disc(c, Lk, x, y, p, 1, 1, f > 0 && f < 1 ? (Math.random() < .5 ? .25 : 1) : 1);
+        else disc(c, Lk, x, y, p, flip, 1);
+      });
+      if (el < dur && lookKey !== "classic" && Math.random() < .6) Lk.land(x + (Math.random() - .5) * 50, sy, cells[0] ? 3 - cells[0].from : 1);
+      return el > dur + 120;
+    },
+    over(c, el) {
+      const sy = sweepY(el), k = el < dur ? 1 : clamp01(1 - (el - dur) / 300); if (!k) return;
+      c.save();
+      if (lookKey === "classic") { const g = c.createLinearGradient(0, sy - 30, 0, sy + 30); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, `rgba(255,255,255,${.75 * k})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x - 46, sy - 30, 92, 60); }
+      if (lookKey === "reef") { const g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, "rgba(180,245,255,0)"); g.addColorStop(1, `rgba(180,245,255,${.3 * k})`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 30 + Math.sin(el / 200) * 6, top); c.lineTo(x + 30 + Math.sin(el / 200) * 6, top); c.lineTo(x + 46, bot); c.lineTo(x - 46, bot); c.fill(); }
+      if (lookKey === "cosmos") { const g = c.createLinearGradient(x - 60, 0, x + 60, 0); g.addColorStop(0, "rgba(94,241,255,0)"); g.addColorStop(.5, `rgba(94,241,255,${.32 * k})`); g.addColorStop(1, "rgba(94,241,255,0)"); c.fillStyle = g; c.fillRect(x - 60, 0, 120, bot); for (let i = 0; i < 5; i++) { const yy = (el / 3 + i * 140) % (bot + 40); c.beginPath(); c.ellipse(x, bot - yy, 48, 9, 0, 0, 7); c.strokeStyle = `rgba(160,240,255,${.5 * k})`; c.lineWidth = 1.5; c.stroke(); } }
+      if (lookKey === "neon" && el < dur) { c.shadowColor = "#fff"; c.shadowBlur = 16; for (const [col2, w] of [["#2ee6ff", 5], ["#fff", 2]]) { c.beginPath(); c.moveTo(x, 0); for (let y = 0; y < sy; y += 22) c.lineTo(x + (Math.random() - .5) * 34, y); c.lineTo(x, sy); c.strokeStyle = col2; c.lineWidth = w; c.stroke(); } c.beginPath(); c.arc(x, sy, 10 + Math.random() * 8, 0, 7); c.fillStyle = "rgba(255,255,255,.8)"; c.fill(); }
+      c.restore();
+    },
+    done
+  };
+}
+
+function popAnim(col, done) {
+  const Lk = L(), R = G.rows, p = G.g[R - 1][col];
+  G.g = popped(G.g, col);
+  const list = [];
+  for (let r = 1; r < R; r++) if (G.g[r][col]) list.push({ p: G.g[r][col], c: col, r, fromY: Lk.g.cy(r - 1), delay: lookKey === "neon" ? 150 : 260 });
+  const F = falls(list, Lk), x = Lk.g.cx(col), y0 = Lk.g.cy(R - 1), out = { classic: 700, reef: 1300, cosmos: 1400, neon: 650 }[lookKey];
+  const bits = Array.from({ length: 18 }, (_, i) => ({ a: i / 18 * Math.PI * 2 + Math.random() * .3, v: 2 + Math.random() * 4, s: 6 + Math.random() * 6 }));
+  const exit = (c, el) => { // the popped disc leaves the board
+    const u = clamp01(el / out); if (u >= 1) return;
+    if (lookKey === "classic") disc(c, Lk, x, y0 + easeIO(u) * 150, p, 1, 1, 1 - clamp01((u - .6) / .4));
+    if (lookKey === "reef") { disc(c, Lk, x + Math.sin(u * 9) * 10, y0 + u * 170, p, 1, 1, 1 - u * u); if (Math.random() < .4) Lk.land(x, y0 + u * 170, p); }
+    if (lookKey === "cosmos") { const dx = u * u * 260, dy = Math.min(u * 3, 1) * 90; disc(c, Lk, x + dx, y0 + dy - u * u * 120, p, 1 - u * .7, 1 - u * .7, 1 - u, u * 6); }
+    if (lookKey === "neon") {
+      if (u < .3) disc(c, Lk, x, y0, p, 1, 1, Math.random() < .5 ? .2 : 1);
+      else { const k = (u - .3) / .7, col2 = Lk.T().p[p - 1].dot; c.save(); c.shadowColor = col2; c.shadowBlur = 12; c.fillStyle = col2; bits.forEach(b => { c.globalAlpha = 1 - k; c.fillRect(x + Math.cos(b.a) * b.v * k * 30 - b.s / 2, y0 + Math.sin(b.a) * b.v * k * 30 - b.s / 2, b.s, b.s); }); c.restore(); }
+    }
+  };
+  const below = lookKey === "classic" || lookKey === "reef"; // these slide out under the frame
+  anim = {
+    t0: performance.now(), hide: new Set([...F.hide, (R - 1) + "," + col]),
+    under(c, el) { if (below) exit(c, el); return F.draw(c, el) && el > out; },
+    over(c, el) { if (!below) exit(c, el); },
+    done
+  };
+  if (!list.length) anim.hide.delete((R - 1) + "," + col);
+}
+
+// ---------- confetti (Classic's win) ----------
+function spawnConfetti(x, y) {
+  const colors = ["#ff4d5e", "#ffd23f", "#4fc3f7", "#7ee787", "#c792ff"];
+  for (let i = 0; i < 40; i++) {
+    const angle = Math.random() * Math.PI * 2, speed = 3 + Math.random() * 6;
+    confetti.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4, size: 5 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, life: 1 });
+  }
+}
+
+// ---------- drawing: one loop for the whole page ----------
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!G) return;
+  const Lk = L(), g = Lk.g, el = anim ? now - anim.t0 : 0;
+  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+  if (anim && anim.spin && el < anim.spin) { anim.full(ctx, el); Lk.after(ctx, now, null, true); return; }
+  const hp = !anim && !mode && hoverCol >= 0 && hoverCol < G.cols && lowest(G.g, hoverCol) >= 0 ? hoverPlayer() : 0;
+  if (hp) disc(ctx, Lk, g.cx(hoverCol), g.BT - 50, hp, 1, 1, .45);
+  const pulse = winCells && look().pulse ? 1 + Math.sin(now / 160) * .08 : 1, win = new Set((winCells || []).map(([r, c]) => r + "," + c));
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+    const k = r + "," + c;
+    if (G.g[r][c] && !(anim && anim.hide.has(k))) disc(ctx, Lk, g.cx(c), g.cy(r), G.g[r][c], win.has(k) ? pulse : 1, win.has(k) ? pulse : 1);
+  }
+  let finished = false;
+  if (anim) finished = anim.under(ctx, el);
+  let shakeOffset = 0;
+  if (shakeCol >= 0) { const age = now - shakeStart; if (age < 300) shakeOffset = Math.sin(age / 22) * 6 * (1 - age / 300); else shakeCol = -1; }
+  Lk.frameInto(fctx, shakeOffset, shakeCol); ctx.drawImage(frameCanvas, 0, 0);
+  if (anim && anim.over) anim.over(ctx, el);
+  if (mode && !anim) targets(Lk, now);
+  Lk.after(ctx, now, winCells, !!anim);
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const q = confetti[i]; q.vy += 0.18; q.x += q.vx; q.y += q.vy; q.rot += q.vr; q.life -= 0.006;
+    if (q.life <= 0) { confetti.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = q.life; ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillStyle = q.color; ctx.fillRect(-q.size / 2, -q.size / 2, q.size, q.size); ctx.restore();
+  }
+  if (anim && finished) { const a = anim; anim = null; a.done(); showPowers(); }
+}
+function targets(Lk, now) { // dashed outlines where a swap or pop out can go
+  const g = Lk.g, k = .55 + Math.sin(now / 200) * .35, p = (powerInfo() || {}).p;
+  ctx.save(); ctx.strokeStyle = look().sw === "#2f6fd8" ? "#ffffff" : COLORS[p] ? COLORS[p].fill : "#fff"; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+  if (mode === "swap") for (let col = 0; col < G.cols; col++) { if (!G.g[G.rows - 1][col]) continue; ctx.globalAlpha = col === hoverCol ? 1 : k * .6; ctx.strokeRect(g.cx(col) - 42, g.BT - 6, 84, g.BH + 12); }
+  if (mode === "pop") for (let col = 0; col < G.cols; col++) { if (G.g[G.rows - 1][col] !== p) continue; ctx.globalAlpha = col === hoverCol ? 1 : k; ctx.beginPath(); ctx.arc(g.cx(col), g.cy(G.rows - 1), COIN_R + 6, 0, 7); ctx.stroke(); }
+  ctx.restore();
+}
+
+// ---------- the power bar under the board ----------
+function showPowers() {
+  const box = document.getElementById("powers"), hint = document.getElementById("powerHint"), uses = document.getElementById("powerUses");
+  const info = typeof powerInfo === "function" ? powerInfo() : null;
+  if (!box) return;
+  if (!info || !anyPower(info.R.cfg)) { box.hidden = true; hint.textContent = ""; uses.innerHTML = ""; return; }
+  box.hidden = false;
+  const R = info.R, st = stFor(R, info.p, G.g), busy = !!anim || !info.mine, badge = v => v >= UNLIMITED ? "∞" : v;
+  const btn = (id, kind, label, icon) => {
+    if (!R.cfg[kind]) return "";
+    const why = whyBlocked(kind, st);
+    return `<button type="button" data-p="${id}" class="pw ${mode === kind ? "on" : ""}" ${why || busy ? "disabled" : ""} aria-label="${label}${id === "rotL" ? " left" : id === "rotR" ? " right" : ""}"><span class="ic">${icon}</span>${label}<b>${badge(st.uses[kind] || 0)}</b></button>`;
+  };
+  box.innerHTML = mode
+    ? `<span class="power-pick">${mode === "swap" ? "Tap a column to swap its colours" : "Tap one of your discs on the bottom row"}</span><button type="button" data-p="cancel" class="pw">Cancel</button>`
+    : btn("rotL", "rot", "Rotate", "↺") + btn("rotR", "rot", "Rotate", "↻") + btn("swap", "swap", "Swap column", "⇅") + btn("pop", "pop", "Pop out", "⏏");
+  // say why the powers are greyed out, when it's about the rules rather than running out
+  const why = info.mine && !anim ? ["rot", "swap", "pop"].map(k => whyBlocked(k, st)).find(w => w.startsWith("Power moves unlock") || w.startsWith("No power straight")) : "";
+  const all = info.mine && !anim && ["rot", "swap", "pop"].every(k => whyBlocked(k, st));
+  hint.textContent = why || (all ? "No power moves available this turn" : "");
+  uses.innerHTML = [1, 2].map(n => { const u = (R.uses || {})[n] || {}; return `<span><span class="dot p${n}" style="display:inline-block;vertical-align:middle"></span> ${escapeHtml(info.names[n])}: ${[R.cfg.rot && `↻${badge(u.rot || 0)}`, R.cfg.swap && `⇅${badge(u.swap || 0)}`, R.cfg.pop && `⏏${badge(u.pop || 0)}`].filter(Boolean).join(" ")}</span>`; }).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#powers button[data-p]"); if (!b || b.disabled) return;
+  const p = b.dataset.p;
+  if (p === "rotL" || p === "rotR") { mode = null; act({ type: "rotate", dir: p === "rotR" ? 1 : -1 }); }
+  else if (p === "cancel") mode = null;
+  else mode = mode === p ? null : p;
+  showPowers();
+});
+
+// ---------- tapping the board ----------
+function colFromEvent(e) {
+  if (!G) return -1;
+  const rect = canvas.getBoundingClientRect();
+  const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+  const x = (clientX - rect.left) * CANVAS_W / rect.width;
+  const col = Math.floor((x - L().g.BL) / CELL);
+  return (col >= 0 && col < G.cols) ? col : -1;
+}
+function onBoardTap(col) {
+  if (col < 0 || anim || !G) return;
+  if (mode === "swap") { if (G.g[G.rows - 1][col]) { mode = null; act({ type: "swap", col }); } return; }
+  if (mode === "pop") { const p = (powerInfo() || {}).p; if (G.g[G.rows - 1][col] === p) { mode = null; act({ type: "pop", col }); } return; }
+  if (lowest(G.g, col) < 0) { shakeCol = col; shakeStart = performance.now(); return; }
+  act({ type: "drop", col });
+}
+canvas.addEventListener("mousemove", e => { hoverCol = colFromEvent(e); });
+canvas.addEventListener("mouseleave", () => { hoverCol = -1; });
+canvas.addEventListener("click", e => onBoardTap(colFromEvent(e)));
+// in the game a touch drops straight away; on the help page taps use click, so the page can still scroll
+if (typeof HELP_PAGE === "undefined") canvas.addEventListener("touchstart", e => { e.preventDefault(); onBoardTap(colFromEvent(e)); }, { passive: false });
+
+// look chips, the 🎨 button and its sheet
+document.addEventListener("click", e => {
+  const b = e.target.closest(".look-chip[data-look]"); if (b) { setLook(b.dataset.look); return; }
+  if (e.target.closest("#lookFab")) { document.getElementById("lookSheet").classList.toggle("open"); return; }
+  if (!e.target.closest("#lookSheet")) { const s = document.getElementById("lookSheet"); if (s) s.classList.remove("open"); }
+});
+
+
+// ==================================================================
+// HELP PAGE DEMOS — one live board moves to whichever demo you're
+// reading; the others show a picture of their starting position.
+// ==================================================================
+const OFF = { rot: 0, swap: 0, pop: 0, unlock: 0, tie: "other" };
+const rows = list => () => list.map(r => r.split("").map(ch => ch === "." ? 0 : +ch));
+const DEMOS = {
+  basics: { board: () => emptyBoard(), cfg: OFF, hint: "Tap a column to drop a disc. Take turns and try to get four in a row." },
+  looks: { board: rows([".......", ".......", ".......", ".......", ".......", "111.222"]), cfg: OFF, hint: "Drop in column 4 to finish the row and see this look's winning moment. Switch looks and try again." },
+  rotate: { board: rows([".......", ".......", ".......", "2......", "2.2.2..", "1.1.1.1"]), cfg: { ...OFF, rot: 1 }, hint: "Your bottom row is spaced out. Tap Rotate ↻ and those four discs stack into a column." },
+  swap: { board: rows([".......", ".......", ".......", "...2...", "1..2.22", "11.2.11"]), cfg: { ...OFF, swap: 1 }, hint: "Your opponent has three stacked in column 4. Tap Swap column, then column 4, to make them yours." },
+  pop: { board: rows([".......", ".......", ".......", ".1.....", "1211.2.", "2121.22"]), cfg: { ...OFF, pop: 1 }, hint: "Tap Pop out, then your disc at the bottom of column 2. The column drops and completes your row." },
+  backfire: { board: rows([".......", ".......", ".......", ".......", "2.2.2.2", "1.1.1.1"]), cfg: { ...OFF, rot: 1 }, hint: "Rotating right stacks both of these rows into columns, so both players get four. Pick a rule, then rotate ↻." }
+};
+let D = null, demoKey = null, currentPlayer = 1, over = false, round = null;
+const nameOf = n => look().p[n - 1].name;
+const demoEl = document.getElementById("demo");
+
+function loadDemo(k) {
+  const d = DEMOS[k]; demoKey = k; D = d;
+  if (k === "backfire") d.cfg.tie = backfireTie;
+  round = roundState({ ...d.cfg });
+  round.dropped = { 1: 9, 2: 9 }; // demos start past the opening, so powers are ready
+  setBoard(d.board(), d.cfg.rot > 0);
+  currentPlayer = 1; over = false;
+  document.getElementById("demoHint").textContent = d.hint;
+  status(); showPowers();
+}
+function status(text) {
+  const el = document.getElementById("demoTurn");
+  if (text) { el.innerHTML = text; return; }
+  el.innerHTML = `<span class="dot" style="background:${COLORS[currentPlayer].fill};border:2px solid ${COLORS[currentPlayer].dark}"></span> ${escapeHtml(nameOf(currentPlayer))}'s turn`;
+}
+function act(a) {
+  if (over || anim || !round) return;
+  if (a.type !== "drop" && whyBlocked(kindOf(a), stFor(round, currentPlayer, G.g))) return;
+  const p = currentPlayer, res = plan(a, G.g, round, p);
+  round = res.R;
+  playAction({ ...a, player: p }, () => {
+    if (res.out) {
+      over = true; celebrate(res.out.cells);
+      const t = endText(res.out, nameOf), w = res.out.winner;
+      status(`${w === "draw" ? "" : `<span class="dot" style="background:${COLORS[w].fill};border:2px solid ${COLORS[w].dark}"></span> `}${escapeHtml(t.title)}`);
+      document.getElementById("demoHint").textContent = t.sub + " Tap Reset to try again.";
+      return;
+    }
+    currentPlayer = res.next; status();
+  });
+}
+function hoverPlayer() { return over ? 0 : currentPlayer; }
+function powerInfo() { return round && G ? { R: round, p: currentPlayer, mine: !over, names: { 1: nameOf(1), 2: nameOf(2) } } : null; }
+
+// a picture of a demo's starting position, in the current look
+function posterOf(d) {
+  const H0 = CANVAS_H, M0 = MIDY; CANVAS_H = d.cfg.rot > 0 ? 740 : 652; MIDY = d.cfg.rot > 0 ? 404 : 364;
+  const g = d.board(), Lk = lookFor(g[0].length, g.length), c = document.createElement("canvas"); c.width = CANVAS_W; c.height = CANVAS_H;
+  const x = c.getContext("2d"), f = document.createElement("canvas"); f.width = CANVAS_W; f.height = CANVAS_H;
+  g.forEach((row, r) => row.forEach((p, col) => { if (p) disc(x, Lk, Lk.g.cx(col), Lk.g.cy(r), p); }));
+  Lk.frameInto(f.getContext("2d"), 0, -1); x.drawImage(f, 0, 0);
+  CANVAS_H = H0; MIDY = M0;
+  return c.toDataURL();
+}
+function refreshPosters() { document.querySelectorAll(".demo-slot").forEach(s => s.querySelector("img").src = posterOf(DEMOS[s.dataset.demo])); }
+
+// move the live board into a demo slot
+function activate(slot) {
+  if (!slot || slot.contains(demoEl) || anim) return;
+  // keep the tapped demo where it is on screen while the boards swap places
+  const before = slot.getBoundingClientRect().top;
+  document.querySelectorAll(".demo-slot").forEach(s => s.classList.remove("live"));
+  slot.classList.add("live"); slot.appendChild(demoEl); loadDemo(slot.dataset.demo);
+  window.scrollBy(0, slot.getBoundingClientRect().top - before);
+}
+document.addEventListener("click", e => {
+  const s = e.target.closest(".demo-slot"); if (s && !s.classList.contains("live")) activate(s);
+  if (e.target.closest("#demoReset")) loadDemo(demoKey);
+  const t = e.target.closest("[data-btie]");
+  if (t) { backfireTie = t.dataset.btie; document.querySelectorAll("[data-btie]").forEach(b => b.classList.toggle("on", b === t)); if (demoKey === "backfire") loadDemo("backfire"); }
+});
+let backfireTie = "other";
+function refreshUI() {
+  refreshPosters();
+  document.querySelectorAll("[data-name]").forEach(el => el.textContent = nameOf(+el.dataset.name));
+  if (demoKey && !anim) { if (over) loadDemo(demoKey); else status(); }
+  showPowers();
+}
+refreshLook();
+activate(document.querySelector(".demo-slot"));
+requestAnimationFrame(frame);
+
+// tapping a look card picks that look
+document.addEventListener("click", e => { const c = e.target.closest("[data-look-card]"); if (c) setLook(c.dataset.lookCard); });
+const _refresh = refreshUI;
+refreshUI = function () { _refresh(); document.querySelectorAll("[data-look-card]").forEach(c => c.classList.toggle("on", c.dataset.lookCard === lookKey)); };
+refreshUI();
+</script>
 </body>
 </html>
